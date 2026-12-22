@@ -25,5 +25,6 @@ stage16_captions	90D754	2bpp, 2 strips	BG3, caption table 81A6A8 entries 12-13	c
 stage16_helmet	96BB8A	4000 rows 0-4 cols 5-10	BG	cutscene after stage 16	stage16_helmet	悪	kanji for evil on the boss's helmet
 ending_captions	99ED40	2bpp, 8 strips	BG3, caption table 988648 entries 8-15	ending	cap98_08 to cap98_15	see text.md	-
 ending_boom	9B8002	side by side: rows 0-9 cols 10-15, rows 32-41 cols 0-1, rows 10-19 cols 0-5	BG	ending, cliff	ending_boom	ちゅどーん	explosion sound effect
+intro_helmet	998002	rows 32-35 cols 3-6	BG	intro, the thief	intro_helmet	悪	same kanji, magenta, the right side behind the scroll; seen for a second before cap98_02; found by the phase 8 reviewer
 ending_helmet	9BA375	rows 28-29 cols 12-14	BG	ending, the master's room	cap98_14 cap98_15	悪	15x11 px, the helmet of stage16_helmet on the floor: the clue that the master was the thief; missed by the phase 1 survey, reading from the shape
 ending_end	9BA375	4000 rows 13-18	BG or sprites	end card	ending_end	おしまい	credits after it are already in English

@@ -93,6 +93,7 @@ local SCENES = {
   title = TITLE,
   title_menu = MENU,
   caution = join(TITLE, { { poke = go(10, 0, 0) }, { wait = 60 } }),
+  intro_helmet = { { at = "01/07", wait = 115 } },
   intro_pfft = { { at = "01/0C", wait = 15 } },
   vs_players = PLAYERS,
   vs_players_3 = join(PLAYERS, up(1)),

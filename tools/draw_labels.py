@@ -27,6 +27,8 @@ TINY = {"P": "##. #.# ##. #.. #..", "F": "### #.. ##. #.. #..", "T": "### .#. .#
         "R": "##. #.# ##. #.# #.#", "K": "#.# #.# ##. #.# #.#", "A": ".#. #.# ### #.# #.#", "H": "#.# #.# ### #.# #.#",
         "O": "### #.# #.# #.# ###", "E": "### #.. ##. #.. ###", "V": "#...# #...# .#.#. .#.#. ..#..", "I": "# # # # #",
         "L": "#.. #.. #.. #.. ###"}
+TALL = {"E": "### ### #.. #.. ##. ##. #.. #.. ### ###", "V": "#...# #...# #...# #...# .#.#. .#.#. .#.#. .#.#. ..#.. ..#..",
+        "I": "# # # # # # # # # #", "L": "#.. #.. #.. #.. #.. #.. #.. #.. ### ###"}
 # WIN and WINS have 32 pixels, the last 6 under the cursor star, too few for a font: rows of 22, "8*##" = eight times
 NARROW = {"W": "10*##...## 7*##.#.## 3*####### 2*.##.##.", "I": "22*##",  # a full-height middle stroke read as U
           "N": "4*##..## 5*###.## 4*###### 5*##.### 4*##..##",
@@ -194,7 +196,7 @@ def narrow(im, text, at, gap):
 
 def vs_units(im, jp):
     label(im, "P", (0, 0, 32, 32), 4, left=True)
-    narrow(im, "WIN", 34, 2)
+    label(im, "WIN", (32, 0, 29, 32), 4, h=24, left=True, gap=2)  # the cursor star lies over the last 6 pixels
     narrow(im, "WINS", 64, 2)
 
 
@@ -203,7 +205,7 @@ def vs_card_match(im, jp):
 
 
 def score_rounds(im, jp):
-    narrow(im, "WIN", 4, 3)
+    label(im, "WIN", (0, 0, 29, 32), 4, h=24, left=True, gap=2)
     label(im, "MATCH", (32, 0, 64, 32))
 
 
@@ -286,7 +288,21 @@ def stage16_helmet(im, jp):
     im.paste(jp)
     erase(im, pixels(im, {9, 2, 1}))
     ink = centred(word(LILITA, "EVIL", 40, 17, gap=3, squeeze=1.2), (0, 10, 48, 20))
-    paint(im, ink, lambda x, y: 9 if x < 13 or x > 35 else 2, 14)  # V and I darker, as in the original
+    paint(im, ink, 9, 14)
+
+
+def intro_helmet(im, jp):
+    """The word fills the black of the helmet up to the scroll (outline 4)."""
+    im.paste(jp)
+    for y in range(8, 32):
+        end = next((x for x in range(15, 32) if jp.getpixel((x, y)) == 4), 32)
+        rim = 5 if y < 18 else 6 if y < 27 else 7 if y < 30 else 8  # grey (5) to the left of it
+        for x in range(end):
+            if jp.getpixel((x, y)) in {11, 13, 14} or x > 7 and y > 11 and jp.getpixel((x, y)) == 5:
+                im.putpixel((x, y), 5 if x < rim and y > 16 else 8)
+    ink = {(8 + x, 9 + y) for x, c in ((0, "E"), (4, "V"), (10, "I"), (12, "L")) for x, y in
+           {(x + a, y) for y, row in enumerate(TALL[c].split()) for a, v in enumerate(row) if v == "#"}}
+    paint(im, ink, bands((13, 14), 9, 14))
 
 
 def ending_helmet(im, jp):

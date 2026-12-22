@@ -34,6 +34,7 @@ menu_scenario_2p	-	menu	144x16	シナリオモード２人	SCENARIO MODE 2P	titl
 menu_password	-	menu	80x16	パスワード	PASSWORD	title_menu	-
 caution	-	picture	128x64	コントローラーとマルチプレイヤー５以外はぬいて下さい	UNPLUG ALL DEVICES EXCEPT CONTROLLERS AND MULTIPLAYER 5	caution	CAUTION under it is English already
 intro_boom	-	effect	32x48	ボワン	BOOM	intro_boom	puff of an explosion on the mountain
+intro_helmet	-	picture	32x32	悪	EVIL	intro_helmet	evil, on the thief's helmet as it rises into view, partly behind the scroll; the helmet of stage16_helmet
 intro_pfft	-	effect	16x24	プッ	PFFT	intro_pfft	the thief in the cave
 vs_players_title	-	vs title	192x32	参加人数は？	HOW MANY PLAYERS?	vs_players_title	-
 vs_players	-	vs choice	32x32	２人 / ３人 / ４人	2P / 3P / 4P	vs_units vs_digits	-

@@ -25,10 +25,15 @@ never a reason for `ok`.
 Standing non-bugs, `ok`:
 - the title logo おとぼけ忍者コロシアム stays Japanese by decision: on the title screen, and as the pale two-tone
   wallpaper behind the VS menus, VS results, password screen and game over;
+- the black brush mark (吽) and the squiggles in the round floor emblem of the last boss arena stay, by decision;
 - the English build loads a few frames faster or slower: animation, enemies, blinking text, a fade or a caption may be
   at another point than in the original, or a caption already gone or not yet drawn in one of the two;
 - letters that bounce or fly (GAME OVER, THE END, KABOOM) are caught in motion;
 - text that was English in the original (Push Start, TIME, GAME START, CAUTION, COM, MAN, OH!, the credits) is unchanged;
+- the gasps over the portraits are 3x5 pixel letters, as tiny as the kana they replace: `issue` only when a letter is
+  missing or the face is damaged, not for being too small to read;
+- in a VS match the floor spikes that come up at the end are random, and green in the original too;
+- on the game over menu the row of six faces stands 8 px further right than in the original, on purpose (centred);
 - blank or half-faded frames that the original has too; scenes with no text at all;
 - anything identical in the original's frame.
 
@@ -36,7 +41,7 @@ What the labels say: title menu VS MODE / SCENARIO MODE 1P / SCENARIO MODE 2P / 
 MANY WINS? 1 WIN, 2 WINS .. 5 WINS; OK button; match card and score sheet "n WIN MATCH"; score sheet edges, vertical:
 MASTER left, START right; winner screen WINNER / NINJA MASTER; tiny gasps over the portrait of a player who is out: URK
 (player 1), none (player 2), AAH (player 3), OH (player 4); password screen PASSWORD, WRONG PASSWORD; game over GAME OVER,
-then PASSWORD / CONTINUE / END; sound effects BOOM, PFFT, KABOOM; fake scroll DUD; helmet EVIL; end card THE END;
+then PASSWORD / CONTINUE / END; sound effects BOOM, PFFT, KABOOM; fake scroll DUD; helmet EVIL (intro, stage 16, ending); end card THE END;
 controller warning UNPLUG ALL DEVICES EXCEPT CONTROLLERS AND MULTIPLAYER 5.
 
 What the captions say, in order. Intro: "What was THAT?", "I'll be taking the Secret Scroll!!", "Fwahahahahaha!",

@@ -10,6 +10,7 @@ import lzss  # noqa: E402
 
 BLANK = 0x1EE0  # "nothing" in the map of the password and game over screens
 MENU_LIST, MENU_OLD = 0x98A70F, 28  # sprites 0-27 are the four lines, 28-40 the copyright line; no room to grow
+FACES_X = 0x83BB00  # x of the last password face on the game over menu: LDA #$00A0
 OVER_LISTS = (0x92CAFC, 0x92CB89, 0x92CC16, 0x92CCA3, 0x92CD30)  # five frames of the bounce
 
 
@@ -73,6 +74,7 @@ def big_kana_password(rom, patches, block):
 
 
 def small_kana(rom, patches, block):
+    patches[FACES_X] = b"\xA8"  # 8 pixels to the right, under the middle of PASSWORD as on the password screen
     password, go_on = [*range(0xC0, 0xCC, 2)], [*range(0xE0, 0xEC, 2)]
     wrong, end = [0xA8, 0xAA, 0xAC, 0xAE], [0xCC, 0xCE, 0xEC, 0xEE]
 

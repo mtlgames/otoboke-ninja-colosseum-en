@@ -77,7 +77,7 @@ def test_only_edited_blocks_and_tables_change(rom, texts, monkeypatch):
             new = out[lzss.off(q)] << 16 | int.from_bytes(out[lzss.off(p):lzss.off(p) + 2], "little")
             data = lzss.decompress(out, lzss.off(new), cut=a == lzss.CUT)
             assert data == (edits[a] if a in edits else lzss.unpack(rom, a)), f"{a:06X}"
-    for at, size in ((captions.TABLE98, 64), (captions.TABLE81, 70), (captions.FILLS, 8), (layout.MENU_LIST, 140),
+    for at, size in ((captions.TABLE98, 64), (captions.TABLE81, 70), (captions.FILLS, 8), (layout.MENU_LIST, 140), (layout.FACES_X, 1),
                      *((a, 141) for a in layout.OVER_LISTS)):
         ok |= {*range(lzss.off(at), lzss.off(at) + size)}
     assert not [hex(i) for i in range(len(rom)) if out[i] != rom[i] and i not in ok]

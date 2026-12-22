@@ -4,6 +4,7 @@ title_menu	title_menu	4	menu	9ADAC0:6,28/10,2@0,0 9ADAC0:6,30/8,2@0,2 9ADAC0:8,1
 wallpaper	wallpaper	4	wall	88B063:0,16=8F8002:0,16=8EDD1A:0,16/16,8@0,0	two more palettes on the password and results screens
 caution	caution	4	caution	949EE3:0,0/16,8@0,0	text on a wall texture; clean wall: tiles 80-83, 90-93, A0-A3, B0-B3 of the block. Tilemap 94B179
 intro_boom	intro_boom	4	smoke	99CE8E:6,0/4,6@0,0	ボワン, top to bottom
+intro_helmet	intro_helmet	4	thief	998002:3,32/4,4@0,0	悪 on the thief's helmet, its right side behind the scroll
 intro_pfft	intro_pfft	m7	cave	99B444:11,0/2,3@0,0	プッ, over the cave picture
 vs_players_title	vs_players	4	label	88B063:0,0/16,4@0,0 88B063:0,4/8,4@16,0	参加人数は？; ？ also ends 何回勝負？
 vs_rounds_title	vs_rounds vs_start	4	label	88B063:8,4/8,4@0,0 88B063:8,52=88E5E8:8,4/8,4@8,0	何回 + 勝負; 勝負 also in １回勝負 (match card)
