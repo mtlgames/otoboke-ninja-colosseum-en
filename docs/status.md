@@ -2,7 +2,7 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 8. QA in the emulator, not started. Last build: all text and labels in English, smoke ok (2026-12-23).
+- **Phase:** 9. Release, not started. Phase 8 passed on 2026-12-23: all text and labels in English, toured and reviewed.
 - **Done:**
   - Phase 0 (setup): `rom.sha1`, pre-commit hook, build/check/smoke, MesenCE qa-3, asar 1.91, flips 198. Original dump
     passes `--selfcheck`; the in-session guard canary was blocked; Enter in the Mesen window acts as Start. A fresh
@@ -44,11 +44,21 @@ Updated at the end of every session. Keep it to what the next session needs; his
   - Phase 7 (insert, fit, check): `tests/test_english.py` does `romdiff.py`'s job on the English and the marker build, tighter:
     only the edited blocks, their pointers and the known tables may change, and every block a pointer reaches unpacks to its
     edit or to the original. It runs in `tools/check.py`, so in the pre-commit hook too.
-- **Next:** phase 8. It needs a full tour of the English build (`work/states/` still holds the Japanese shots; the scenes without
-  text and the other VS out/winner/score variants were not toured with English) and independent visual QA verdicts.
+  - Phase 8 (QA): `tools/tour.py` boots all 108 scenes and 12 played-out flows (intro, cutscenes, ending with credits, match, round,
+    time up, stage clear, game over) cold, on the English build and on the original (`--jp`). `textcover.py` counts a label as reached
+    when the game unpacks its block: all 88 reached, none waived. `tools/centred.py` measures 37 centred texts.
+    `tools/review_tour.py NAME` sends sheets without a verdict to the review agent (claude:claude-opus-5-6:high), beside the
+    original's. It found, and these are fixed: a third 悪 on the thief's helmet in the intro (row `intro_helmet`, now EVIL), WIN and
+    WINS read as stripes (redrawn), WINNER and the match headings off the middle, two-coloured EVIL, and the faces on the game over
+    menu 8 px left of PASSWORD (one operand, `layout.FACES_X`). The light stripes over the stage 8 scroll came from the warp, not
+    the game: cutscene warps now go through the boss. No stress saves: the game has no save, names or variable text.
+- **Next:** phase 9: `tools/release.py` (copy it from the skill), README, playtest by agents on the release candidate. Any change of
+  graphics or code makes every sheet stale: run the tour again (10 to 25 minutes), then `review_tour.py` with a new name; sheets
+  with the same pixels keep their verdict.
 - `gfx/en/` keeps pieces of the original art where a label sits in a picture (faces, helmet, scroll, blast, question mark).
 - **Speakers** in `text.tsv` are read off the pictures, not proven: which of the two girls talks is left open (`kunoichi`).
 - **For phase 9:** warp.lua has no god mode; add one for the playtesters if they need it (RAM table in `engine.md`).
 - **Open bugs:** none.
 - **Waiting on the user:** the title logo and its wallpaper copy stay Japanese, as D5 says for a game without an official English
-  logo (D10). Say so if you want an English logo drawn instead; work goes on without an answer.
+  logo (D10). Say so if you want an English logo drawn instead; work goes on without an answer. Same for the brush mark 吽 on the
+  floor of the last arena (D12).

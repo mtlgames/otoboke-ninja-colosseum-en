@@ -26,6 +26,8 @@ Standing non-bugs, `ok`:
 - the title logo おとぼけ忍者コロシアム stays Japanese by decision: on the title screen, and as the pale two-tone
   wallpaper behind the VS menus, VS results, password screen and game over;
 - the black brush mark (吽) and the squiggles in the round floor emblem of the last boss arena stay, by decision;
+- the thief's helmet reads EVIL in the three close shots only; in the far shots (cave, crouching on the rock, falling) the
+  mark is a scribble of 7 to 9 pixels and stays;
 - the English build loads a few frames faster or slower: animation, enemies, blinking text, a fade or a caption may be
   at another point than in the original, or a caption already gone or not yet drawn in one of the two;
 - letters that bounce or fly (GAME OVER, THE END, KABOOM) are caught in motion;
@@ -34,6 +36,8 @@ Standing non-bugs, `ok`:
   missing or the face is damaged, not for being too small to read;
 - in a VS match the floor spikes that come up at the end are random, and green in the original too;
 - on the game over menu the row of six faces stands 8 px further right than in the original, on purpose (centred);
+- fine checkerboard shading (the PAUSE panel, the shadow under the scroll, skies) takes another tint left and right when the
+  sheet is scaled down for you; measured pixel for pixel, those areas are the same in both builds;
 - blank or half-faded frames that the original has too; scenes with no text at all;
 - anything identical in the original's frame.
 

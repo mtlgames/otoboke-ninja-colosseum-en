@@ -29,12 +29,15 @@ TINY = {"P": "##. #.# ##. #.. #..", "F": "### #.. ##. #.. #..", "T": "### .#. .#
         "L": "#.. #.. #.. #.. ###"}
 TALL = {"E": "### ### #.. #.. ##. ##. #.. #.. ### ###", "V": "#...# #...# #...# #...# .#.#. .#.#. .#.#. .#.#. ..#.. ..#..",
         "I": "# # # # # # # # # #", "L": "#.. #.. #.. #.. #.. #.. #.. #.. ### ###"}
-# WIN and WINS have 32 pixels, the last 6 under the cursor star, too few for a font: rows of 22, "8*##" = eight times
-NARROW = {"W": "10*##...## 7*##.#.## 3*####### 2*.##.##.", "I": "22*##",  # a full-height middle stroke read as U
-          "N": "4*##..## 5*###.## 4*###### 5*##.### 4*##..##",
-          "S": "1*.###. 2*##### 5*##.## 1*###.. 2*.###. 1*..### 7*##.## 2*##### 1*.###.",
-          # 1P and 2P on the title menu have 16 pixels each: rows of 11
-          "1": "1*..###. 2*.####. 8*...##.", "P": "1*#####. 1*###### 3*##..## 1*###### 1*#####. 4*##....",
+# WIN and WINS have 32 pixels, the last 6 under the cursor star, too few for a font: glyphs by hand, "8*##" = eight rows.
+# Letters much taller than wide, or a W with a full-height middle stroke, read as stripes.
+WIN = {"W": "10*###....### 7*###.##.### 3*########## 2*.###..###.", "I": "22*###",
+       "N": "4*###...### 4*####..### 3*#####.### 4*###.##### 4*###..#### 3*###...###"}
+WINS = {"W": "8*##....## 6*##.##.## 2*######## 2*.##..##.", "I": "18*##",
+        "N": "4*##...## 3*###..## 2*####.## 3*##.#### 3*##..### 3*##...##",
+        "S": "1*.####. 1*###### 4*##..## 1*##.... 1*###... 1*#####. 1*.##### 1*...### 1*....## 4*##..## 1*###### 1*.####."}
+# 1P and 2P on the title menu have 16 pixels each
+NARROW = {"1": "1*..###. 2*.####. 8*...##.", "P": "1*#####. 1*###### 3*##..## 1*###### 1*#####. 4*##....",
           "2": "1*.####. 1*###### 1*##..## 2*....## 1*...### 1*..###. 1*.###.. 1*###... 2*######"}
 
 
@@ -122,7 +125,7 @@ def pixels(im, colours, box=None):
 
 def title_menu(im, jp):
     def put(text, x, y, w=0):
-        ink = shift(word(LILITA, text, w, 11, gap=2, space=5) if w else narrow_ink(text, 0, 2), x + 1, y + 2)
+        ink = shift(word(LILITA, text, w, 11, gap=2, space=5) if w else by_hand(NARROW, text, 2), x + 1, y + 2)
         dark = [*ROUND, (2, 1), (1, 2), (2, 2)]
         paint(im, ink, lambda a, b: 14 if (a, b - 1) not in ink else 11 if (a, b + 1) not in ink else 3, 1, dark)
     put("VS", 0, 0, 22)
@@ -180,33 +183,34 @@ def label(im, text, box, colours=FIRE, h=27, left=False, **kw):
     paint(im, ink, bands(colours, y, high) if isinstance(colours, tuple) else colours, 6, DROP)
 
 
-def narrow_ink(text, at, gap):
-    ink = set()
+def by_hand(glyphs, text, gap):
+    ink, at, heights = set(), 0, set()
     for c in text:
-        rows = [row for part in NARROW[c].split() for n, row in [part.split("*")] for _ in range(int(n))]
-        assert len(rows) == (11 if c in "12P" else 22), c
+        rows = [row for part in glyphs[c].split() for n, row in [part.split("*")] for _ in range(int(n))]
         ink |= {(at + x, y) for y, row in enumerate(rows) for x, v in enumerate(row) if v == "#"}
         at += len(rows[0]) + gap
+        heights.add(len(rows))
+    assert len(heights) == 1, text
     return ink
 
 
-def narrow(im, text, at, gap):
-    paint(im, shift(narrow_ink(text, at, gap), 0, 5), 4, 6, [(1, 0), (0, 1), (1, 1)])
+def wins(im, glyphs, text, x, y, gap):
+    paint(im, shift(by_hand(glyphs, text, gap), x, y), 4, 6, [(1, 0), (0, 1), (1, 1)])
 
 
 def vs_units(im, jp):
     label(im, "P", (0, 0, 32, 32), 4, left=True)
-    label(im, "WIN", (32, 0, 29, 32), 4, h=24, left=True, gap=2)  # the cursor star lies over the last 6 pixels
-    narrow(im, "WINS", 64, 2)
+    wins(im, WIN, "WIN", 32, 5, 2)
+    wins(im, WINS, "WINS", 64, 7, 1)
 
 
 def vs_card_match(im, jp):
-    label(im, "MATCH", (0, 0, 64, 32))
+    label(im, "MATCH", (0, 0, 56, 32), left=True)  # not the whole 64 pixels: keeps the line near the middle
 
 
 def score_rounds(im, jp):
-    label(im, "WIN", (0, 0, 29, 32), 4, h=24, left=True, gap=2)
-    label(im, "MATCH", (32, 0, 64, 32))
+    wins(im, WIN, "WIN", 1, 5, 2)
+    label(im, "MATCH", (32, 0, 56, 32), left=True)
 
 
 def vs_ok(im, jp):

@@ -19,7 +19,9 @@ and every scenario stage and boss. The stages show no other lettering, except a 
 5060-50FF and below) with yellow marks too small to read: **guess**, decoration.
 
 The floor emblem of the last arena (scene `boss17`) carries a brush mark, read as 吽, a mantra syllable, under pillars that
-never go away, in a ring of mirrored squiggles. Scenery, kept (D12). Phase 1 missed it.
+never go away, in a ring of mirrored squiggles. Scenery, kept (D12). Phase 1 missed it. The thief's helmet has its 悪 in far
+shots too, 7 to 9 px of scribble (cave: `$99:B444`; ending: `$9B:D785`, two copies of each pose), kept (D13). In phase 8 the
+review agent looked through every stage, boss, VS arena and story picture of the original for writing: nothing else.
 
 Unused letters: `$8E:DD1A` also holds や, な, し for a やりなおし label nothing was seen to draw. The boxed marks between the
 heads in `$9A:A8D0` are the artist's and never on screen; `$9C:E428` is an unused palette test.
