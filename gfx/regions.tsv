@@ -23,6 +23,7 @@ small_kana	password_wrong continue_menu	4	label	8EDD1A:8,10/8,2@0,0 8EDD1A:0,12/
 stage8_scroll	stage8_scroll	4	scroll	968002:4,54/10,10@0,0 968002:0,14/8,8@10,2	ス on the left half, カ on the right
 stage16_helmet	stage16_helmet	4	helmet	96BB8A:5,32/6,5@0,0	悪
 ending_boom	ending_boom	4	blast	9B8002:10,0/6,10@0,0 9B8002:0,32/2,10@6,0 9B8002:0,10/6,10@8,0	ちゅどーん over the explosion
+ending_helmet	ending_helmet	4	armour	9BA375:12,28/3,2@0,0	悪 again, small, on the thief's helmet on the floor
 ending_end	ending_end	4	end	9BA375:0,44/16,6@0,0	おしまい
 cap98_01	intro_captions	2	caption	99CAAB:0,0/7,1@0,0	ナニよ　アレ？
 cap98_02	intro_captions	2	caption	99CAAB:0,1/16,1@0,0 99CAAB:0,2/5,1@16,0	（ひでんのしょ）は　いただいて　　いくぞ！！

@@ -30,7 +30,7 @@ cap98_15	clan master	caption	240	いや　ちょっとな・・・・	Oh, uh... 
 title_logo	-	logo	192x112	おとぼけ忍者コロシアム		title_logo wallpaper	stays Japanese (D5, D10): no official English logo exists
 menu_vs	-	menu	72x16	ＶＳモード	VS MODE	title_menu	-
 menu_scenario_1p	-	menu	144x16	シナリオモード１人	SCENARIO MODE 1P	title_menu	-
-menu_scenario_2p	-	menu	160x16	シナリオモード２人	SCENARIO MODE 2P	title_menu	-
+menu_scenario_2p	-	menu	144x16	シナリオモード２人	SCENARIO MODE 2P	title_menu	-
 menu_password	-	menu	80x16	パスワード	PASSWORD	title_menu	-
 caution	-	picture	128x64	コントローラーとマルチプレイヤー５以外はぬいて下さい	UNPLUG ALL DEVICES EXCEPT CONTROLLERS AND MULTIPLAYER 5	caution	CAUTION under it is English already
 intro_boom	-	effect	32x48	ボワン	BOOM	intro_boom	puff of an explosion on the mountain
@@ -58,4 +58,5 @@ continue_end	-	small kana	64x16	おわり	END	small_kana	game over menu
 stage8_scroll	-	picture	144x80	スカ	DUD	stage8_scroll	the fake scroll: a dud, as on a losing lottery ticket
 stage16_helmet	-	picture	48x40	悪	EVIL	stage16_helmet	evil, on the helmet of the last boss
 ending_boom	-	effect	112x72	ちゅどーん	KABOOM	ending_boom	big explosion
+ending_helmet	-	picture	24x16	悪	EVIL	ending_helmet	the same helmet, small, on the floor behind the clan master (cap98_14)
 ending_end	-	end card	128x48	おしまい	THE END	ending_end	-

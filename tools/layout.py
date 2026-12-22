@@ -9,7 +9,7 @@ sys.path.append(str(Path(__file__).resolve().parent))
 import lzss  # noqa: E402
 
 BLANK = 0x1EE0  # "nothing" in the map of the password and game over screens
-MENU_LIST, MENU_OLD = 0x98A70F, 29  # the first 29 sprites are the four lines, the rest is the copyright line
+MENU_LIST, MENU_OLD = 0x98A70F, 28  # sprites 0-27 are the four lines, 28-40 the copyright line; no room to grow
 OVER_LISTS = (0x92CAFC, 0x92CB89, 0x92CC16, 0x92CCA3, 0x92CD30)  # five frames of the bounce
 
 
@@ -19,7 +19,7 @@ def sprite(dx, dy, tile, attr, big=False):
 
 def title_menu(rom, patches, block):
     """Four lines of words from the picture title_menu; x and y as in the original, 16x16 sprites."""
-    vs, mode, one, two, scenario, password = (0xE8, 2), (0xC8, 3), (0xCE, 1), (0x1EA, 2), (0x1C6, 5), (0x1E0, 5)
+    vs, mode, one, two, scenario, password = (0xE8, 2), (0xC8, 3), (0xCE, 1), (0x1EA, 1), (0x1C6, 5), (0x1E0, 5)
     at = lzss.off(MENU_LIST)
     attr = rom[at + 4]
     out = b""

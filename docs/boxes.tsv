@@ -4,7 +4,7 @@ caption_81	px	240	work/qa/shots/marker/cap81_00.png	same; the captions of one cu
 title_logo	px	192x112	work/qa/shots/marker/title_menu.png	three pieces: 128x80, 64x96 and 32x16 (the tail of the chain)
 menu_vs	px	72x16	work/qa/shots/marker/title_menu.png	VS 32 px, MODE 48 px
 menu_scenario_1p	px	144x16	work/qa/shots/marker/title_menu.png	SCENARIO 80 px, MODE 48 px, 1P 16 px
-menu_scenario_2p	px	160x16	work/qa/shots/marker/title_menu.png	SCENARIO 80 px, MODE 48 px, 2P 32 px
+menu_scenario_2p	px	144x16	work/qa/shots/marker/title_menu.png	SCENARIO 80 px, MODE 48 px, 2P 16 px (28 sprites for the four lines, no more)
 menu_password	px	80x16	work/qa/shots/marker/title_menu.png	PASSWORD
 caution	px	128x64	work/qa/shots/marker/caution.png	the whole box is free, no tile of it is used elsewhere on the wall
 intro_boom	px	32x48	work/qa/shots/marker/cap98_01.png	sprites over the picture
@@ -32,4 +32,5 @@ continue_end	px	64x16	work/qa/shots/marker/game_over.png	-
 stage8_scroll	px	144x80	work/qa/shots/marker/cap81_06.png	pieces 80x80 and 64x64; the first one is mirrored behind the second: no ink in its left 16 and top 16 px
 stage16_helmet	px	48x40	work/qa/shots/marker/stage16_helmet.png	-
 ending_boom	px	112x72	work/qa/shots/marker/ending_boom.png	over the explosion
+ending_helmet	px	24x16	work/qa/shots/marker/cap98_14.png	the mark itself 15x11
 ending_end	px	128x48	work/qa/shots/marker/ending_end.png	-

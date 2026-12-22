@@ -25,3 +25,4 @@ One line each: the reference file it belongs in, then the fact.
 - graphics.md §Lettering: cut small caps (under 16 px) from a big render with BOX and a threshold near 160, larger ones near 118; one threshold for all closed the hole of R into an A at 11 px.
 - graphics.md §Survey: a tile that looks the same as a wall tile is not shared until a tilemap says so; read the map before keeping text off it.
 - translation.md §Review: `qa_gate.py verdict` reads any bullet under "#### Critical"/"#### Important" as a finding, so "None." followed by praise bullets became `issue`; tell reviewers to write only "None." there.
+- graphics.md §Edit and re-import: when a new sprite list replaces part of an old one, assert that the rest of the list equals the original; a test that allows the range you counted yourself repeats your miscount (one sprite of a copyright line was lost that way).

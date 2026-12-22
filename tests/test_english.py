@@ -65,10 +65,17 @@ def test_marker_build_changes_only_blocks_and_tables(rom):
         at = lzss.off(a)
         ok |= {*range(at - 2, at + int.from_bytes(rom[at - 2:at], "little"))}
         ok |= {lzss.off(p) + i for p, q in refs for i in range(2)} | {lzss.off(q) for p, q in refs}
-    for at, size in ((captions.TABLE98, 64), (captions.TABLE81, 70), (captions.FILLS, 8), (layout.MENU_LIST, 145),
+    for at, size in ((captions.TABLE98, 64), (captions.TABLE81, 70), (captions.FILLS, 8), (layout.MENU_LIST, 140),
                      *((a, 141) for a in layout.OVER_LISTS)):
         ok |= {*range(lzss.off(at), lzss.off(at) + size)}
     assert not [hex(i) for i in range(len(rom)) if out[i] != rom[i] and i not in ok]
+
+
+def test_title_menu_keeps_the_copyright_line(rom):
+    """Sprites 28-40 of the menu's list and its end byte."""
+    out, at = build.build(rom, captions.english(), gfxtext.load()), lzss.off(layout.MENU_LIST)
+    assert rom[at + 205] == 0x80
+    assert out[at + 140:at + 206] == rom[at + 140:at + 206]
 
 
 def test_every_text_is_english(rom):

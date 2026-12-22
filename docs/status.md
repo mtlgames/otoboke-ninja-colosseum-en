@@ -32,10 +32,13 @@ Updated at the end of every session. Keep it to what the next session needs; his
     (cap98_12, 14, 15) read right; the 27 scenes without text look like the original's (in 12 stages the enemies stand
     elsewhere, probably because loading takes a few frames more or less). Budgets: `max` in `script/text.tsv`, notes
     and shots in `docs/boxes.tsv`, gate `tools/box_gate.py`.
-  - Phase 6 (translate): 28 captions and 31 labels in `script/text.tsv` (`tools/batches.py`), glossary, synopsis, voice table.
+  - Phase 6 (translate): 28 captions and 32 labels in `script/text.tsv` (`tools/batches.py`), glossary, synopsis, voice table.
     Reviewed by claude:claude-opus-5-6:high: batch approved, both story chapters `ok` (`work/qa/story/`, not in git), Minors
-    settled in `docs/polish.md`. 23 label pictures drawn by `tools/draw_labels.py` into `gfx/en/` and already in the build.
-    54 cold-boot scenes looked at in `work/states_en/`; 8 of them again after the last fixes.
+    settled in `docs/polish.md`. 24 label pictures drawn by `tools/draw_labels.py` into `gfx/en/` and already in the build.
+    54 cold-boot scenes looked at in `work/states_en/`; 8 of them again after the last fixes. The harness's review then
+    failed the phase; fixed since: the title menu overwrote the last sprite of the copyright line (28 sprites for the four
+    lines, not 29; 1P and 2P are one sprite each, and a test holds the rest of the list), the cursor star covered the S of
+    WINS (narrower letters), and the survey had missed 悪 on the helmet in the ending (row `ending_helmet`, now EVIL).
 - **Next:** phase 7. Most of it holds already (pictures in the build, lint, polish ticked). Left: `romdiff.py` on the English build
   as part of `tools/check.py` (`tests/test_english.py` tests the allowed ranges on the marker build only), then set the check in
   `status.json`. Phase 8 then needs a full tour (`work/states/` still holds the Japanese shots; the scenes without text and the

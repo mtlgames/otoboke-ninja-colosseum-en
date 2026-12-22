@@ -1,5 +1,5 @@
 region	rows	bpp	pal	pieces	notes
-title_menu	title_menu	4	menu	9ADAC0:8,14/4,2@0,0 9ADAC0:8,12/6,2@4,0 9ADAC0:14,12/2,2@10,0 9ADAC0:10,30/4,2@12,0 9ADAC0:6,28/10,2@0,2 9ADAC0:0,30/10,2@0,4	words, one box each: VS, MODE, 1P, 2P (first row), SCENARIO, PASSWORD; letters start at the left edge of their box; tools/layout.py sets the four lines
+title_menu	title_menu	4	menu	9ADAC0:8,14/4,2@0,0 9ADAC0:8,12/6,2@4,0 9ADAC0:14,12/2,2@10,0 9ADAC0:10,30/2,2@12,0 9ADAC0:6,28/10,2@0,2 9ADAC0:0,30/10,2@0,4	words, one box each: VS, MODE, 1P, 2P (first row), SCENARIO, PASSWORD; letters start at the left edge of their box; tools/layout.py sets the four lines
 vs_rounds_title	vs_rounds	4	label	88B063:8,4/8,4@0,0 88B063:8,8/8,4@8,0	title without its question mark, which is the right end of vs_players_title
 vs_units	vs_players vs_rounds vs_start	4	label	88E5E8:4,0=88B063:4,48/4,4@0,0 88E5E8:4,4=88B063:4,52/4,4@4,0 88B063:0,8/4,4@8,0	drawn behind a digit: players (2-4); matches (1) and match card (1-5); matches (2-5)
 vs_card_match	vs_start	4	label	88E5E8:8,4=88B063:8,52/8,4@0,0	match card, behind the digit and the second box of vs_units
