@@ -2,7 +2,7 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 7. Insert, fit, check, not started. Last build: all text and labels in English, smoke ok (2026-12-23).
+- **Phase:** 8. QA in the emulator, not started. Last build: all text and labels in English, smoke ok (2026-12-23).
 - **Done:**
   - Phase 0 (setup): `rom.sha1`, pre-commit hook, build/check/smoke, MesenCE qa-3, asar 1.91, flips 198. Original dump
     passes `--selfcheck`; the in-session guard canary was blocked; Enter in the Mesen window acts as Start. A fresh
@@ -41,10 +41,11 @@ Updated at the end of every session. Keep it to what the next session needs; his
     WINS (narrower letters), and the survey had missed 悪 on the helmet in the ending (row `ending_helmet`, now EVIL).
     Chapter 02 was regenerated with that row and reviewed again: `ok`. After any edit of `script/text.tsv`, run
     `batches.py chapters` and `qa_gate.py init` before the phase 6 check, or it passes on the old chapter files.
-- **Next:** phase 7. Most of it holds already (pictures in the build, lint, polish ticked). Left: `romdiff.py` on the English build
-  as part of `tools/check.py` (`tests/test_english.py` tests the allowed ranges on the marker build only), then set the check in
-  `status.json`. Phase 8 then needs a full tour (`work/states/` still holds the Japanese shots; the scenes without text and the
-  other VS out/winner/score variants were not toured with English) and independent visual QA verdicts.
+  - Phase 7 (insert, fit, check): `tests/test_english.py` does `romdiff.py`'s job on the English and the marker build, tighter:
+    only the edited blocks, their pointers and the known tables may change, and every block a pointer reaches unpacks to its
+    edit or to the original. It runs in `tools/check.py`, so in the pre-commit hook too.
+- **Next:** phase 8. It needs a full tour of the English build (`work/states/` still holds the Japanese shots; the scenes without
+  text and the other VS out/winner/score variants were not toured with English) and independent visual QA verdicts.
 - `gfx/en/` keeps pieces of the original art where a label sits in a picture (faces, helmet, scroll, blast, question mark).
 - **Speakers** in `text.tsv` are read off the pictures, not proven: which of the two girls talks is left open (`kunoichi`).
 - **For phase 9:** warp.lua has no god mode; add one for the playtesters if they need it (RAM table in `engine.md`).

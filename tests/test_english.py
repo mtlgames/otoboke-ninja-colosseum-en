@@ -13,6 +13,7 @@ import gfxtext  # noqa: E402
 import layout  # noqa: E402
 import lzss  # noqa: E402
 import marker  # noqa: E402
+from repack import repack  # noqa: E402
 
 
 @pytest.fixture(scope="module")
@@ -58,13 +59,24 @@ def test_english_regions_take_free_tiles_only(rom):
     assert not {(0x8FDAD0, t) for t in (0x12E, 0x12F, 0x13E, 0x13F)} & set(seen)  # fills the winner's background
 
 
-def test_marker_build_changes_only_blocks_and_tables(rom):
-    out = build.build(rom, marker.lines(), marker.pictures())
+@pytest.mark.parametrize("texts", [lambda: (captions.english(), gfxtext.load()),
+                                   lambda: (marker.lines(), marker.pictures())], ids=["english", "marker"])
+def test_only_edited_blocks_and_tables_change(rom, texts, monkeypatch):
+    """No byte outside the edited blocks, their pointers and the known tables; every block, moved or not, unpacks through
+    each of its pointers to its edit or to the original."""
+    edits = {}
+    monkeypatch.setattr(build, "repack", lambda image, new: edits.update(new) or repack(image, new))
+    out = build.build(rom, *texts())
     ok = {0x7FD7, *range(0x7FDC, 0x7FE0)}  # header: size and checksum
     for a, refs in lzss.blocks().items():
-        at = lzss.off(a)
-        ok |= {*range(at - 2, at + int.from_bytes(rom[at - 2:at], "little"))}
-        ok |= {lzss.off(p) + i for p, q in refs for i in range(2)} | {lzss.off(q) for p, q in refs}
+        if a in edits:
+            at = lzss.off(a)
+            ok |= {*range(at - 2, at + int.from_bytes(rom[at - 2:at], "little"))}
+            ok |= {lzss.off(p) + i for p, q in refs for i in range(2)} | {lzss.off(q) for p, q in refs}
+        for p, q in refs:
+            new = out[lzss.off(q)] << 16 | int.from_bytes(out[lzss.off(p):lzss.off(p) + 2], "little")
+            data = lzss.decompress(out, lzss.off(new), cut=a == lzss.CUT)
+            assert data == (edits[a] if a in edits else lzss.unpack(rom, a)), f"{a:06X}"
     for at, size in ((captions.TABLE98, 64), (captions.TABLE81, 70), (captions.FILLS, 8), (layout.MENU_LIST, 140),
                      *((a, 141) for a in layout.OVER_LISTS)):
         ok |= {*range(lzss.off(at), lzss.off(at) + size)}
