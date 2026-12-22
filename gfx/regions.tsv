@@ -2,7 +2,7 @@ region	rows	bpp	pal	pieces	notes
 title_logo	title_logo	4	logo	9ADAC0:0,2/16,10@0,2 9ADAC0:0,16/8,12@16,0 9ADAC0:0,28/4,2@16,12	おとぼけ on the cloth, 忍者, コロシアム; sprites, list 98A564
 title_menu	title_menu	4	menu	9ADAC0:6,28/10,2@0,0 9ADAC0:6,30/8,2@0,2 9ADAC0:8,12/8,2@8,2 9ADAC0:0,30/6,2@0,4	ＶＳモード / シナリオ, １人, ２人 / パスワ; モード is shared by all four lines; list 98A70F
 wallpaper	wallpaper	4	wall	88B063:0,16=8F8002:0,16=8EDD1A:0,16/16,8@0,0	two more palettes on the password and results screens
-caution	caution	4	caution	949EE3:0,0/16,8@0,0	text on a wall texture; tiles 00 05-07 30 58 71-73 also fill the wall around it: keep them. Own tilemap
+caution	caution	4	caution	949EE3:0,0/16,8@0,0	text on a wall texture; clean wall: tiles 80-83, 90-93, A0-A3, B0-B3 of the block. Tilemap 94B179
 intro_boom	intro_boom	4	smoke	99CE8E:6,0/4,6@0,0	ボワン, top to bottom
 intro_pfft	intro_pfft	m7	cave	99B444:11,0/2,3@0,0	プッ, over the cave picture
 vs_players_title	vs_players	4	label	88B063:0,0/16,4@0,0 88B063:0,4/8,4@16,0	参加人数は？; ？ also ends 何回勝負？

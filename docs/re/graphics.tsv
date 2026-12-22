@@ -1,5 +1,5 @@
 id	blocks	tiles	drawn_as	screen	reach	jp	notes
-title_logo	9ADAC0	rows 2-11, rows 16-27 cols 0-7, rows 28-29 cols 0-3	sprites, list 98A564	title	title	おとぼけ忍者コロシアム	logo in two halves; no official English name exists (D5: redraw)
+title_logo	9ADAC0	rows 2-11, rows 16-27 cols 0-7, rows 28-29 cols 0-3	sprites, list 98A564	title	title	おとぼけ忍者コロシアム	logo in two halves; kept Japanese, no official English name exists (D5, D10)
 title_menu	9ADAC0	rows 12-15 and 28-31	sprites, list 98A70F	title menu	title_menu	ＶＳモード / シナリオモード１人 / シナリオモード２人 / パスワード	Push Start and the copyright line are already English
 wallpaper	88B063 8F8002 8EDD1A	88B063+2000, 8F8002 and 8EDD1A row 16-23	BG	behind VS setup, VS results, password and game over	vs_players vs_score_1 password game_over	おとぼけ忍者コロシアム	2-tone logo, same drawing three times
 caution	949EE3	rows 0-9	BG	controller warning	caution	コントローラーとマルチプレイヤー５以外はぬいて下さい	CAUTION is English

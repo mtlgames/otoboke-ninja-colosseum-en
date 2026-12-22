@@ -21,3 +21,7 @@ One line each: the reference file it belongs in, then the fact.
 - platform-snes.md: the metasprite format's size bit may be unused by the label you replace: one 32x32 sprite per letter instead of four 16x16 let a longer word fit the original list.
 - emulator-qa.md §Debug tool: don't rebuild a ROM while `scene_states.py` tours it; with a full machine-wide slot queue, tour the scenes that show text first and the rest in a second run.
 - pipeline.md §Extract: transcribe captions from a zoomed emulator shot, not only from the tile strip: the game's own length table cut the last character off five lines.
+- translation.md §Review: `batches.py pairs` prefers `work/tl/bNNN.out.tsv` over the script, so after `fix` a second review reads the old English: delete the merged out file first.
+- graphics.md §Lettering: cut small caps (under 16 px) from a big render with BOX and a threshold near 160, larger ones near 118; one threshold for all closed the hole of R into an A at 11 px.
+- graphics.md §Survey: a tile that looks the same as a wall tile is not shared until a tilemap says so; read the map before keeping text off it.
+- translation.md §Review: `qa_gate.py verdict` reads any bullet under "#### Critical"/"#### Important" as a finding, so "None." followed by praise bullets became `issue`; tell reviewers to write only "None." there.

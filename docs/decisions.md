@@ -15,3 +15,5 @@ decision replaces one, mark the old one "replaced by D<n>" instead of deleting i
 | D7 | 2026-12-23 | Existing saves / savestates | user's saves, none | None provided; build the debug tool as usual. Owner's harness answer. |
 | D8 | 2026-12-23 | Review agent | this agent, other | claude:claude-opus-5-6:high (harness setting, wins over any other entry), run through `scripts/review_agent.py`. |
 | D9 | 2026-12-23 | Publishing | agent publishes, owner publishes | Never run `gh release create` or change the repo's visibility; the run ends at a built and verified release zip. Owner's harness answer. |
+| D10 | 2026-12-23 | Title logo and its wallpaper copy | keep Japanese, redraw | Keep: D5 keeps the Japanese logo when no official English one exists, and recon found none. The phase 1 note "D5: redraw" misread it. Agent's reading of D5; the owner was not asked. |
+| D11 | 2026-12-23 | Fonts for drawn labels | Lilita One, Knewave, Bangers (all OFL) | Lilita One for menus, titles and banners (upright and thick like the original kanji, legible at 12 px); Knewave (brush) for sound effects and the end card; Bangers for the scroll. Agent's call. |

@@ -2,7 +2,7 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 6. Translate, not started. Last build: identical to the dump, no English in it yet (2026-12-23).
+- **Phase:** 7. Insert, fit, check, not started. Last build: all text and labels in English, smoke ok (2026-12-23).
 - **Done:**
   - Phase 0 (setup): `rom.sha1`, pre-commit hook, build/check/smoke, MesenCE qa-3, asar 1.91, flips 198. Original dump
     passes `--selfcheck`; the in-session guard canary was blocked; Enter in the Mesen window acts as Start. A fresh
@@ -32,14 +32,17 @@ Updated at the end of every session. Keep it to what the next session needs; his
     (cap98_12, 14, 15) read right; the 27 scenes without text look like the original's (in 12 stages the enemies stand
     elsewhere, probably because loading takes a few frames more or less). Budgets: `max` in `script/text.tsv`, notes
     and shots in `docs/boxes.tsv`, gate `tools/box_gate.py`.
-- **Next:** phase 6. Fill `en` for the captions (all of a block or none; `python -X utf8 tools/captions.py` lists widths and
-  fails on overflow) and the labels, glossary first; then draw the label pictures into `gfx/en/<region>.png` (`region` names
-  and canvas sizes from `gfxtext.english()`, i.e. `regions_en.tsv` over `regions.tsv`; palettes and style from
-  `work/gfx/jp/`). `tools/batches.py` still has to be copied from the skill and set up. Wording the layouts were cut for:
-  VS MODE / SCENARIO MODE 1P, 2P / PASSWORD; HOW MANY PLAYERS? with "2P"; HOW MANY WINS? with WIN (1) and WINS (2-5); match card
-  "3 WIN MATCH"; score edges START and one vertical word for 免許皆伝; GAME OVER from the letters G A M E O V R; PASSWORD,
-  CONTINUE, WRONG, END. `vs_digits` gets no picture (numerals stay); the wallpaper copies the logo.
+  - Phase 6 (translate): 28 captions and 31 labels in `script/text.tsv` (`tools/batches.py`), glossary, synopsis, voice table.
+    Reviewed by claude:claude-opus-5-6:high: batch approved, both story chapters `ok` (`work/qa/story/`, not in git), Minors
+    settled in `docs/polish.md`. 23 label pictures drawn by `tools/draw_labels.py` into `gfx/en/` and already in the build.
+    54 cold-boot scenes looked at in `work/states_en/`; 8 of them again after the last fixes.
+- **Next:** phase 7. Most of it holds already (pictures in the build, lint, polish ticked). Left: `romdiff.py` on the English build
+  as part of `tools/check.py` (`tests/test_english.py` tests the allowed ranges on the marker build only), then set the check in
+  `status.json`. Phase 8 then needs a full tour (`work/states/` still holds the Japanese shots; the scenes without text and the
+  other VS out/winner/score variants were not toured with English) and independent visual QA verdicts.
+- `gfx/en/` keeps pieces of the original art where a label sits in a picture (faces, helmet, scroll, blast, question mark).
 - **Speakers** in `text.tsv` are read off the pictures, not proven: which of the two girls talks is left open (`kunoichi`).
 - **For phase 9:** warp.lua has no god mode; add one for the playtesters if they need it (RAM table in `engine.md`).
 - **Open bugs:** none.
-- **Waiting on the user:** nothing.
+- **Waiting on the user:** the title logo and its wallpaper copy stay Japanese, as D5 says for a game without an official English
+  logo (D10). Say so if you want an English logo drawn instead; work goes on without an answer.

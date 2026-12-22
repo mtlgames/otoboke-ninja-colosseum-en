@@ -6,7 +6,7 @@ menu_vs	px	72x16	work/qa/shots/marker/title_menu.png	VS 32 px, MODE 48 px
 menu_scenario_1p	px	144x16	work/qa/shots/marker/title_menu.png	SCENARIO 80 px, MODE 48 px, 1P 16 px
 menu_scenario_2p	px	160x16	work/qa/shots/marker/title_menu.png	SCENARIO 80 px, MODE 48 px, 2P 32 px
 menu_password	px	80x16	work/qa/shots/marker/title_menu.png	PASSWORD
-caution	px	128x64	work/qa/shots/marker/caution.png	the frame of its wall tiles shows up elsewhere on the wall: keep the texture tiles named in regions.tsv
+caution	px	128x64	work/qa/shots/marker/caution.png	the whole box is free, no tile of it is used elsewhere on the wall
 intro_boom	px	32x48	work/qa/shots/marker/cap98_01.png	sprites over the picture
 intro_pfft	px	16x24	work/qa/shots/marker/intro_pfft.png	Mode 7 tiles
 vs_players_title	px	192x32	work/qa/shots/marker/vs_players.png	the last 32 px (question mark) also end vs_rounds_title

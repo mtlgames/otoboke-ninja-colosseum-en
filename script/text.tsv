@@ -1,61 +1,61 @@
 id	speaker	box	max	jp	en	regions	note
-cap98_01	kunoichi	caption	240	ナニよ　アレ？		cap98_01	voice from the forest: something blew up on the mountain
-cap98_02	thief	caption	240	（ひでんのしょ）は　いただいて　　いくぞ！！		cap98_02	masked man with the stolen scroll; the brackets are quote marks round the scroll's name
-cap98_03	thief	caption	240	フハハハハハー		cap98_03	laugh from the cave he fled into
-cap98_04	thief	caption	240	ここまで　おいでーだ！		cap98_04	from the cave, taunting: catch me if you can
-cap98_05	kunoichi	caption	240	らん！　おいかける？		cap98_05	to Ran, the only name in the game; both girls in the picture
-cap98_06	kunoichi	caption	240	もちろん！！		cap98_06	the answer to cap98_05
-cap81_00	kunoichi	caption	240	やったね！！		cap81_00	both girls beside the beaten plant boss of stage 4
-cap81_01	kunoichi	caption	240	えっ？！		cap81_01	both startled, close-up
-cap81_02	kunoichi	caption	240	さぁかんねんおしっ！		cap81_02	both girls to the beaten boss of stage 8, a dark-haired woman
-cap81_03	boss 8	caption	240	こ　これはおかえしします		cap81_03	she hands over a scroll
-cap81_04	kunoichi	caption	240	どれどれ		cap81_04	the blue-haired girl opens the scroll
-cap81_05	kunoichi	caption	240	ああっ！		cap81_05	colours inverted for the shock
-cap81_06	kunoichi	caption	240	なんなのョこれ！		cap81_06	over the scroll that reads スカ (a dud)
-cap81_07	kunoichi	caption	240	こんなのらくしょうョ！		cap81_07	both girls on the beaten boss of stage 12
-cap81_08	kunoichi	caption	240	さぁ！！おとなしく　ひでんのしょ		cap81_08	the blue-haired girl, fist up; one sentence with cap81_09
-cap81_09	kunoichi	caption	240	をだすのよ		cap81_09	second half of cap81_08, added behind it on the same screen line
-cap81_10	boss 12	caption	240	ひ　ひでんのしょ　は　あそこに		cap81_10	a green hand points at a dark tower
-cap81_11	kunoichi	caption	240	さぁ！いくわよっ！		cap81_11	both girls, close-up
-cap81_12	kunoichi	caption	240	さぁ！ひでんのしょをだしなさいっ！		cap81_12	both girls in front of the last boss, the scroll in a thought bubble
-cap81_13	kunoichi	caption	240	ああっ！！！！		cap81_13	both scream
-cap98_08	thief	caption	240	ごっごめんなさいっっ！		cap98_08	the thief on the cliff edge, a bomb beside him
-cap98_09	thief	caption	240	うわぁぁぁぁっ		cap98_09	falls off the cliff after the ちゅどーん
-cap98_10	kunoichi	caption	240	ついに　とりもどしたね！		cap98_10	the scroll lies on the ground
-cap98_11	kunoichi	caption	240	おやかたさま！		cap98_11	the scroll on its stand; stays on screen above cap98_12
-cap98_12	kunoichi	caption	240	ぶじ　とりもどしてきました！		cap98_12	second line under cap98_11
-cap98_13	clan master	caption	240	うむ		cap98_13	-
-cap98_14	kunoichi	caption	240	そのけがはどうなさったのですか？		cap98_14	the girls kneel before the master, the thief's armour lies behind him; stays on screen above cap98_15
-cap98_15	clan master	caption	240	いや　ちょっとな・・・・		cap98_15	second line under cap98_14; the joke: he was the thief
-title_logo	-	logo	192x112	おとぼけ忍者コロシアム		title_logo wallpaper	D5: no official English logo exists, so redraw
-menu_vs	-	menu	72x16	ＶＳモード		title_menu	-
-menu_scenario_1p	-	menu	144x16	シナリオモード１人		title_menu	-
-menu_scenario_2p	-	menu	160x16	シナリオモード２人		title_menu	-
-menu_password	-	menu	80x16	パスワード		title_menu	-
-caution	-	picture	128x64	コントローラーとマルチプレイヤー５以外はぬいて下さい		caution	CAUTION under it is English already
-intro_boom	-	effect	32x48	ボワン		intro_boom	puff of an explosion on the mountain
-intro_pfft	-	effect	16x24	プッ		intro_pfft	the thief in the cave
-vs_players_title	-	vs title	192x32	参加人数は？		vs_players_title	-
-vs_players	-	vs choice	32x32	２人 / ３人 / ４人		vs_units vs_digits	-
-vs_rounds_title	-	vs title	160x32	何回勝負？		vs_rounds_title vs_players_title	the number chosen is the wins needed ($13BE)
-vs_rounds	-	vs choice	32x32	１回 / ２回 / ３回 / ４回 / ５回		vs_units vs_digits	-
-vs_ok	-	vs button	64x32	決定		vs_ok	-
-vs_match	-	vs card	96x32	１回勝負 / ２回勝負 / ３回勝負 / ４回勝負 / ５回勝負		vs_units vs_digits vs_rounds_title	match card, above GAME START
-score_start	-	score edge	16x128	すたあと		score_edges	right edge, top to bottom: start of the race
-score_goal	-	score edge	16x128	免許皆伝		score_edges	left edge, top to bottom: goal of the race, full mastery of the ninja arts
-score_rounds	-	score title	96x32	１回勝負 / ２回勝負 / ３回勝負 / ４回勝負 / ５回勝負		score_rounds	-
-winner_yusho	-	winner	128x48	優勝		winner_yusho	-
-winner_menkyo	-	winner	224x48	免許皆伝		winner_menkyo	same term as score_goal
-out_1	-	portrait	32x32	キュー		out_1	tiny, by the face of player 1 when out
-out_3	-	portrait	32x32	アー		out_3	tiny, by the face of player 3 when out
-out_4	-	portrait	32x32	オ		out_4	tiny, by the face of player 4 when out
-game_over	-	big kana	28x32	げーむ おーばー		big_kana_over	five sprite lists make it bounce
-password_title	-	big kana	192x32	ぱすわーど		big_kana_password big_kana_over	-
-password_wrong	-	small kana	160x16	ぱすわーどが　ちがいます		small_kana	-
-continue_password	-	small kana	96x16	ぱすわーど		small_kana	game over menu
-continue_continue	-	small kana	96x16	こんてぃにゅー		small_kana	game over menu
-continue_end	-	small kana	64x16	おわり		small_kana	game over menu
-stage8_scroll	-	picture	144x80	スカ		stage8_scroll	the fake scroll: a dud, as on a losing lottery ticket
-stage16_helmet	-	picture	48x40	悪		stage16_helmet	evil, on the helmet of the last boss
-ending_boom	-	effect	112x72	ちゅどーん		ending_boom	big explosion
-ending_end	-	end card	128x48	おしまい		ending_end	-
+cap98_01	kunoichi	caption	240	ナニよ　アレ？	What was THAT?	cap98_01	voice from the forest: something blew up on the mountain
+cap98_02	thief	caption	240	（ひでんのしょ）は　いただいて　　いくぞ！！	I'll be taking the Secret Scroll!!	cap98_02	masked man with the stolen scroll; the brackets are quote marks round the scroll's name
+cap98_03	thief	caption	240	フハハハハハー	Fwahahahahaha!	cap98_03	laugh from the cave he fled into
+cap98_04	thief	caption	240	ここまで　おいでーだ！	Catch me if you caaan!	cap98_04	from the cave, taunting: catch me if you can
+cap98_05	kunoichi	caption	240	らん！　おいかける？	Ran! Do we go after him?	cap98_05	to Ran, the only name in the game; both girls in the picture
+cap98_06	kunoichi	caption	240	もちろん！！	Of course!!	cap98_06	the answer to cap98_05
+cap81_00	kunoichi	caption	240	やったね！！	We did it!!	cap81_00	both girls beside the beaten plant boss of stage 4
+cap81_01	kunoichi	caption	240	えっ？！	Huh?!	cap81_01	both startled, close-up
+cap81_02	kunoichi	caption	240	さぁかんねんおしっ！	All right, give up already!	cap81_02	both girls to the beaten boss of stage 8, a dark-haired woman
+cap81_03	boss 8	caption	240	こ　これはおかえしします	H-here, I'll give this back to you.	cap81_03	she hands over a scroll
+cap81_04	kunoichi	caption	240	どれどれ	Let's have a look...	cap81_04	the blue-haired girl opens the scroll
+cap81_05	kunoichi	caption	240	ああっ！	Aaah!	cap81_05	colours inverted for the shock
+cap81_06	kunoichi	caption	240	なんなのョこれ！	What IS this?!	cap81_06	over the scroll that reads スカ (a dud)
+cap81_07	kunoichi	caption	240	こんなのらくしょうョ！	That was a piece of cake!	cap81_07	both girls on the beaten boss of stage 12
+cap81_08	kunoichi	caption	240	さぁ！！おとなしく　ひでんのしょ	Now!! Give us the Secret Scroll	cap81_08	the blue-haired girl, fist up; one sentence with cap81_09
+cap81_09	kunoichi	caption	240	をだすのよ	without any fuss!	cap81_09	second half of cap81_08, added behind it on the same screen line
+cap81_10	boss 12	caption	240	ひ　ひでんのしょ　は　あそこに	Th-the Secret Scroll is over there...	cap81_10	a green hand points at a dark tower
+cap81_11	kunoichi	caption	240	さぁ！いくわよっ！	All right! Let's go!	cap81_11	both girls, close-up
+cap81_12	kunoichi	caption	240	さぁ！ひでんのしょをだしなさいっ！	Now! Hand over the Secret Scroll!	cap81_12	both girls in front of the last boss, the scroll in a thought bubble
+cap81_13	kunoichi	caption	240	ああっ！！！！	AAAAH!!!!	cap81_13	both scream
+cap98_08	thief	caption	240	ごっごめんなさいっっ！	I-I'm so sorryyy!	cap98_08	the thief on the cliff edge, a bomb beside him
+cap98_09	thief	caption	240	うわぁぁぁぁっ	Waaaaaaaah!	cap98_09	falls off the cliff after the ちゅどーん
+cap98_10	kunoichi	caption	240	ついに　とりもどしたね！	We finally got it back!	cap98_10	the scroll lies on the ground
+cap98_11	kunoichi	caption	240	おやかたさま！	Master!	cap98_11	the scroll on its stand; stays on screen above cap98_12
+cap98_12	kunoichi	caption	240	ぶじ　とりもどしてきました！	We've brought it back safe and sound!	cap98_12	second line under cap98_11
+cap98_13	clan master	caption	240	うむ	Very good.	cap98_13	-
+cap98_14	kunoichi	caption	240	そのけがはどうなさったのですか？	Master, how did you get those wounds?	cap98_14	the girls kneel before the master, the thief's armour lies behind him; stays on screen above cap98_15
+cap98_15	clan master	caption	240	いや　ちょっとな・・・・	Oh, uh... just a little mishap...	cap98_15	second line under cap98_14; the joke: he was the thief
+title_logo	-	logo	192x112	おとぼけ忍者コロシアム		title_logo wallpaper	stays Japanese (D5, D10): no official English logo exists
+menu_vs	-	menu	72x16	ＶＳモード	VS MODE	title_menu	-
+menu_scenario_1p	-	menu	144x16	シナリオモード１人	SCENARIO MODE 1P	title_menu	-
+menu_scenario_2p	-	menu	160x16	シナリオモード２人	SCENARIO MODE 2P	title_menu	-
+menu_password	-	menu	80x16	パスワード	PASSWORD	title_menu	-
+caution	-	picture	128x64	コントローラーとマルチプレイヤー５以外はぬいて下さい	UNPLUG ALL DEVICES EXCEPT CONTROLLERS AND MULTIPLAYER 5	caution	CAUTION under it is English already
+intro_boom	-	effect	32x48	ボワン	BOOM	intro_boom	puff of an explosion on the mountain
+intro_pfft	-	effect	16x24	プッ	PFFT	intro_pfft	the thief in the cave
+vs_players_title	-	vs title	192x32	参加人数は？	HOW MANY PLAYERS?	vs_players_title	-
+vs_players	-	vs choice	32x32	２人 / ３人 / ４人	2P / 3P / 4P	vs_units vs_digits	-
+vs_rounds_title	-	vs title	160x32	何回勝負？	HOW MANY WINS?	vs_rounds_title vs_players_title	the number chosen is the wins needed ($13BE)
+vs_rounds	-	vs choice	32x32	１回 / ２回 / ３回 / ４回 / ５回	1 WIN / 2 WINS / 3 WINS / 4 WINS / 5 WINS	vs_units vs_digits	-
+vs_ok	-	vs button	64x32	決定	OK	vs_ok	-
+vs_match	-	vs card	96x32	１回勝負 / ２回勝負 / ３回勝負 / ４回勝負 / ５回勝負	1 WIN MATCH / 2 WIN MATCH / 3 WIN MATCH / 4 WIN MATCH / 5 WIN MATCH	vs_units vs_digits vs_rounds_title	match card, above GAME START
+score_start	-	score edge	16x128	すたあと	START	score_edges	right edge, top to bottom: start of the race
+score_goal	-	score edge	16x128	免許皆伝	MASTER	score_edges	left edge, top to bottom: goal of the race, full mastery of the ninja arts
+score_rounds	-	score title	96x32	１回勝負 / ２回勝負 / ３回勝負 / ４回勝負 / ５回勝負	1 WIN MATCH / 2 WIN MATCH / 3 WIN MATCH / 4 WIN MATCH / 5 WIN MATCH	score_rounds	-
+winner_yusho	-	winner	128x48	優勝	WINNER	winner_yusho	-
+winner_menkyo	-	winner	224x48	免許皆伝	NINJA MASTER	winner_menkyo	same term as score_goal
+out_1	-	portrait	32x32	キュー	URK	out_1	tiny, by the face of player 1 when out
+out_3	-	portrait	32x32	アー	AAH	out_3	tiny, by the face of player 3 when out
+out_4	-	portrait	32x32	オ	OH	out_4	tiny, by the face of player 4 when out
+game_over	-	big kana	28x32	げーむ おーばー	GAME OVER	big_kana_over	five sprite lists make it bounce
+password_title	-	big kana	192x32	ぱすわーど	PASSWORD	big_kana_password big_kana_over	-
+password_wrong	-	small kana	160x16	ぱすわーどが　ちがいます	WRONG PASSWORD	small_kana	-
+continue_password	-	small kana	96x16	ぱすわーど	PASSWORD	small_kana	game over menu
+continue_continue	-	small kana	96x16	こんてぃにゅー	CONTINUE	small_kana	game over menu
+continue_end	-	small kana	64x16	おわり	END	small_kana	game over menu
+stage8_scroll	-	picture	144x80	スカ	DUD	stage8_scroll	the fake scroll: a dud, as on a losing lottery ticket
+stage16_helmet	-	picture	48x40	悪	EVIL	stage16_helmet	evil, on the helmet of the last boss
+ending_boom	-	effect	112x72	ちゅどーん	KABOOM	ending_boom	big explosion
+ending_end	-	end card	128x48	おしまい	THE END	ending_end	-

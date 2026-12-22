@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path += [str(ROOT), str(ROOT / "tools")]
 import build  # noqa: E402
 import captions  # noqa: E402
+import draw_labels  # noqa: E402
 import gfxtext  # noqa: E402
 import layout  # noqa: E402
 import lzss  # noqa: E402
@@ -68,6 +69,19 @@ def test_marker_build_changes_only_blocks_and_tables(rom):
                      *((a, 141) for a in layout.OVER_LISTS)):
         ok |= {*range(lzss.off(at), lzss.off(at) + size)}
     assert not [hex(i) for i in range(len(rom)) if out[i] != rom[i] and i not in ok]
+
+
+def test_every_text_is_english(rom):
+    """Each region has its picture in gfx/en/, redrawn, unless draw_labels.KEPT says otherwise; all of it builds."""
+    pictures, jp = gfxtext.load(), gfxtext.regions()
+    labels = {n for n in gfxtext.english() if not n.startswith("cap")}
+    assert set(pictures) == labels - draw_labels.KEPT
+    assert len(captions.english()) == 28
+    blocks = {b: lzss.unpack(rom, b) for r in jp.values() for p in r.pieces for b, _, _ in p.srcs}
+    pals = gfxtext.palettes()
+    for name in set(pictures) & set(jp):
+        assert pictures[name].tobytes() != gfxtext.render(name, jp[name], blocks, pals).tobytes(), name
+    build.build(rom, captions.english(), pictures)
 
 
 def test_no_english_leaves_the_rom_alone(rom):

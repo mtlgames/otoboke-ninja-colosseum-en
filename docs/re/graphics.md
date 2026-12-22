@@ -45,4 +45,6 @@ Drawing notes:
   first two out): the upper right 16x16 cell of 優勝 fills the winner screen's background, the top 8 px of ちゅどーん show
   below the thief before the blast, and the left piece of the スカ scroll appears mirrored at the right end.
 - The game over lists `$92:CAFC`-`$92:CD30` are five frames of a wave; English uses one 32x32 sprite per letter.
-- `caution`: nine of its tiles also fill the wall around the text.
+- `caution`: every tile is free. Nine of them look like the wall's (tiles 80-83, 90, B0-B3) but its map `$94:B179` uses them
+  only inside the picture.
+- `title_logo` and `wallpaper` stay Japanese (docs/decisions.md D10). Everything else is drawn by `tools/draw_labels.py`.
