@@ -13,7 +13,7 @@ helps most.
 
 | Part | Status |
 |---|---|
-| Whole game | Not started (reverse engineering first) |
+| Whole game | Not translated yet (reverse engineering and repacking done) |
 
 ## What's here
 

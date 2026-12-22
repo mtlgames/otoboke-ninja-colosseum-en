@@ -10,14 +10,16 @@
 - A block never crosses a 32 KB bank (`LDA ($0F),y` with a fixed DBR).
 - `$94:83C6` is cut off in the original (1524 of 2048 bytes): the codec allows that one.
 - `$9C:E428`-`$9C:F733` (5 blocks) have no reference anywhere: unused leftovers, no text.
-- `compress()` packs the whole set about 1% smaller than the original.
+- The original packer is Okumura's stock `LZSS.C` encoder with a zero-filled ring. `compress()` is a port of it and gives
+  the original bytes for all 152 blocks (**verified**, `tests/test_repack.py`).
 
-Unpacked blocks and the code that names each: `python -X utf8 tools/lzss.py extract` -> `work/blocks/index.tsv`.
+Blocks and their pointers: `tools/blocks.tsv` (`tools/lzss.py map` writes it from the ROM, `--selftest` compares). Unpacked
+blocks: `python -X utf8 tools/lzss.py extract` -> `work/blocks/`. Putting edits back: `tools/repack.py`.
 
 ## Pointers
 
-- Most callers use immediates: `LDX #addr : LDA #bank : JSL $81860A`. Moving a block = patching those operands (listed
-  as refs in `index.tsv`; a few 3-byte hits inside `$84`-`$9F` data are chance matches).
+- Most callers use immediates: `LDX #addr : LDA #bank : JSL $81860A`. Moving a block = patching those operands, listed in
+  `tools/blocks.tsv` (other 3-byte hits, all inside `$80`-`$9F` data, are chance matches). `repack.py` does it.
 - 3-byte tables (addr16, bank): `$89:8000` 17 scenario tilesets and `$94:8000` 16 maps, `$94:B658` 41 VS maps,
   `$84:A891` 8 VS tilesets.
 - Sprite lists: u16 tables in the list's own bank (`engine.md`).
