@@ -2,6 +2,7 @@
 
 One line each: the reference file it belongs in, then the fact.
 
+- translation.md §Story pass: `qa_gate.py check` hashes the chapter files, not the script, so a row added after the pass goes unnoticed until `batches.py chapters` and `qa_gate.py init` run again.
 - setup.md: the skill's `tools/skill.py` ignores arguments and exits 0, so `python tools/skill.py emu.py ... --smoke` reads as a pass without running anything. This repo's copy runs the named script.
 - setup.md: the template's `.gitignore` ignores `tools/emu-config/` through `tools/*/`; add `!tools/emu-config/`.
 - pipeline.md §Recon: a small action game can have no strings at all. When relative search finds nothing and the ROM is mostly LZSS, unpack every block and read the tile sheets before looking for a font.
