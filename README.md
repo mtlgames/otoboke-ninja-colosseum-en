@@ -20,6 +20,7 @@ helps most.
 | Path | What it is |
 |---|---|
 | `script/` | Every text block: original Japanese and English. Translation fixes go here. |
+| `gfx/` | Where each word sits in the ROM (the game's text is all graphics), palettes, English pictures. |
 | `glossary.md` | Binding names, terms and style rules. |
 | `tools/` | Python build chain: extract, insert, lint, release. |
 | `tests/` | pytest suite (ROM-dependent tests skip when the ROM is absent). |
@@ -31,7 +32,7 @@ helps most.
 
 ## Build your own patched ROM
 
-Needs Python 3.12+ and your own dump of the Japanese game.
+Needs Python 3.12+ with Pillow (`pip install pillow pytest`) and your own dump of the Japanese game.
 
 ```sh
 git clone https://github.com/mtlgames/otoboke-ninja-colosseum-en

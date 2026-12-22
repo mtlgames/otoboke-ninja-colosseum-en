@@ -32,23 +32,23 @@ a screen line is 32 tiles, and the picture leaves rows 20-27 free.
 | Entry | Block | Tiles | Col,row | Japanese |
 |---|---|---|---|---|
 | 98/1 | 99CAAB | 0-6 | 12,20 | ナニよ　アレ？ |
-| 98/2 | 99CAAB | 16-36 | 6,20 | （ひでんのしょ）は　いただいて／いくぜ！！ |
-| 98/3 | 99CAAB | 48-54 | 10,20 | フハハハハハーッ |
-| 98/4 | 99CAAB | 64-74 | 10,22 | ここまで　おいでーだ！！ |
+| 98/2 | 99CAAB | 16-36 | 6,20 | （ひでんのしょ）は　いただいて　　いくぞ！！ |
+| 98/3 | 99CAAB | 48-54 | 10,20 | フハハハハハー |
+| 98/4 | 99CAAB | 64-74 | 10,22 | ここまで　おいでーだ！ |
 | 98/5 | 99CAAB | 80-89 | 10,20 | らん！　おいかける？ |
 | 98/6 | 99CAAB | 96-101 | 10,22 | もちろん！！ |
 | 81/0 | 90D26F | 0-5 | 13,20 | やったね！！ |
 | 81/1 | 90D26F | 16-19 | 14,20 | えっ？！ |
-| 81/2 | 90D2FD | 0-9 | 11,20 | さぁかんねんおしっ！！ |
+| 81/2 | 90D2FD | 0-9 | 11,20 | さぁかんねんおしっ！ |
 | 81/3 | 90D2FD | 16-27 | 10,20 | こ　これはおかえしします |
 | 81/4 | 90D2FD | 32-35 | 14,20 | どれどれ |
 | 81/5 | 90D2FD | 48-51 | 14,20 | ああっ！ |
 | 81/6 | 90D2FD | 64-71 | 12,20 | なんなのョこれ！ |
 | 81/7 | 90D4C1 | 0-10 | 11,20 | こんなのらくしょうョ！ |
 | 81/8 | 90D4C1 | 16-30 | 6,20 | さぁ！！おとなしく　ひでんのしょ |
-| 81/9 | 90D4C1 | 32-36 | 21,20 | をだすのよ！ (continues 81/8 on the same line) |
+| 81/9 | 90D4C1 | 32-36 | 21,20 | をだすのよ (continues 81/8 on the same line) |
 | 81/10 | 90D4C1 | 48-62 | 9,20 | ひ　ひでんのしょ　は　あそこに |
-| 81/11 | 90D4C1 | 64-72 | 12,20 | さぁ！いくわよっ！！ |
+| 81/11 | 90D4C1 | 64-72 | 12,20 | さぁ！いくわよっ！ |
 | 81/12 | 90D754 | 0-15 | 8,20 | さぁ！ひでんのしょをだしなさいっ！ |
 | 81/13 | 90D754 | 16-24 | 13,20 | ああっ！！！！ |
 | 98/8 | 99ED40 | 0-10 | 10,20 | ごっごめんなさいっっ！ |
@@ -59,6 +59,10 @@ a screen line is 32 tiles, and the picture leaves rows 20-27 free.
 | 98/13 | 99ED40 | 80-81 | 15,20 | うむ |
 | 98/14 | 99ED40 | 96-111 | 8,20 | そのけがはどうなさったのですか？ |
 | 98/15 | 99ED40 | 112-123 | 8,22 | いや　ちょっとな・・・・ |
+
+The table shows what the game draws: the strips of 98/3, 98/4, 81/2, 81/9 and 81/11 hold one more ッ or ！ that the
+entry's length cuts off. `script/text.tsv` has the same lines with speakers and notes; `tests/test_gfxtext.py` compares
+their tiles with both tables.
 
 Entry 98/7 has length 0. Every other entry is drawn by the game and has its own warp scene (`cap98_10` = 98/10). Speakers: the blue-haired and the blonde kunoichi, the masked thief, the clan master in the ending.
 らん (Ran) is the only character name in the game's text.

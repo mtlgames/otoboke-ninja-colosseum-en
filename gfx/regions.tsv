@@ -1,0 +1,54 @@
+region	rows	bpp	pal	pieces	notes
+title_logo	title_logo	4	logo	9ADAC0:0,2/16,10@0,2 9ADAC0:0,16/8,12@16,0 9ADAC0:0,28/4,2@16,12	おとぼけ on the cloth, 忍者, コロシアム; sprites, list 98A564
+title_menu	title_menu	4	menu	9ADAC0:6,28/10,2@0,0 9ADAC0:6,30/8,2@0,2 9ADAC0:8,12/8,2@8,2 9ADAC0:0,30/6,2@0,4	ＶＳモード / シナリオ, １人, ２人 / パスワ; モード is shared by all four lines; list 98A70F
+wallpaper	wallpaper	4	wall	88B063:0,16=8F8002:0,16=8EDD1A:0,16/16,8@0,0	two more palettes on the password and results screens
+caution	caution	4	caution	949EE3:0,0/16,8@0,0	text on a wall texture; tiles 00 05-07 30 58 71-73 also fill the wall around it: keep them. Own tilemap
+intro_boom	intro_boom	4	smoke	99CE8E:6,0/4,6@0,0	ボワン, top to bottom
+intro_pfft	intro_pfft	m7	cave	99B444:11,0/2,3@0,0	プッ, over the cave picture
+vs_players_title	vs_players	4	label	88B063:0,0/16,4@0,0 88B063:0,4/8,4@16,0	参加人数は？; ？ also ends 何回勝負？
+vs_rounds_title	vs_rounds vs_start	4	label	88B063:8,4/8,4@0,0 88B063:8,52=88E5E8:8,4/8,4@8,0	何回 + 勝負; 勝負 also in １回勝負 (match card)
+vs_units	vs_players vs_rounds vs_start	4	label	88E5E8:4,0=88B063:4,48/4,4@0,0 88E5E8:4,4=88B063:4,52/4,4@4,0 88B063:0,8/4,4@8,0	人, 回, and another 回
+vs_digits	vs_players vs_rounds vs_start	4	label	88E5E8:0,8=88B063:0,56/16,4@0,0 88E5E8:0,4=88B063:0,52/4,4@16,0	1 2 3 4 5, drawn before 人 and 回
+vs_ok	vs_ok	4	label	88B063:4,12/8,4@0,0	決定
+score_edges	vs_score	4	label	84DB54:0,0/16,4@0,0	すたあと and 免許皆伝, each character 2x4 tiles, stacked on the screen
+score_rounds	vs_score	4	label	84DB54:4,8/12,4@0,0 84DB54:0,12/16,4@0,4 84DB54:12,4/4,4@16,4	回勝負, and 2 3 4 5 1
+winner_yusho	vs_winner	4	winner	8FDAD0:0,18/16,6@0,0	優勝
+winner_menkyo	vs_winner	4	winner	8FDAD0:0,24/16,6@0,0 8FDAD0:0,30/16,6@16,0	免許 + 皆伝
+out_1	portrait_out	4	face1	84A8AB:0,24=858002:0,24=85B7A6:0,24=868002:0,24=86B76C:0,24=878002:0,24=87B6F6:0,24=888002:0,24=898035:8,16=89A511:8,16=8ACFA1:8,16=8BD9BF:8,16=8DB604:8,16=8EACE7:8,16/4,4@0,0	キュー
+out_3	portrait_out	4	face3	84A8AB:8,24=858002:8,24=85B7A6:8,24=868002:8,24=86B76C:8,24=878002:8,24=87B6F6:8,24=888002:8,24/4,4@0,0	アー
+out_4	portrait_out	4	face4	84A8AB:12,24=858002:12,24=85B7A6:12,24=868002:12,24=86B76C:12,24=878002:12,24=87B6F6:12,24=888002:12,24/4,4@0,0	オ
+big_kana_over	game_over	4	label	8DE68A:4,4=8EDD1A:4,0/12,4@0,0 8DE68A:0,8=8EDD1A:0,4/4,4@12,0 8DE68A:0,4=8EDD1A:0,0/4,4@16,0	げ む お ば ー, placed by five sprite lists; ー is also in ぱすわーど
+big_kana_password	password_title	4	label	8EDD1A:4,4/12,4@0,0 8EDD1A:0,8/4,4@12,0	ぱ す わ ど
+small_kana	password_wrong continue_menu	4	label	8EDD1A:8,10/8,2@0,0 8EDD1A:0,12/16,4@0,2	2x2 tiles each: ち が い ま / こんてぃにゅやな / ぱすわーどおりし; や な し are used nowhere
+stage8_scroll	stage8_scroll	4	scroll	968002:4,54/10,10@0,0 968002:0,14/8,8@10,2	ス on the left half, カ on the right
+stage16_helmet	stage16_helmet	4	helmet	96BB8A:5,32/6,5@0,0	悪
+ending_boom	ending_boom	4	blast	9B8002:10,0/6,10@0,0 9B8002:0,32/2,10@6,0 9B8002:0,10/6,10@8,0	ちゅどーん over the explosion
+ending_end	ending_end	4	end	9BA375:0,44/16,6@0,0	おしまい
+cap98_01	intro_captions	2	caption	99CAAB:0,0/7,1@0,0	ナニよ　アレ？
+cap98_02	intro_captions	2	caption	99CAAB:0,1/16,1@0,0 99CAAB:0,2/5,1@16,0	（ひでんのしょ）は　いただいて　　いくぞ！！
+cap98_03	intro_captions	2	caption	99CAAB:0,3/7,1@0,0	フハハハハハー
+cap98_04	intro_captions	2	caption	99CAAB:0,4/11,1@0,0	ここまで　おいでーだ！
+cap98_05	intro_captions	2	caption	99CAAB:0,5/10,1@0,0	らん！　おいかける？
+cap98_06	intro_captions	2	caption	99CAAB:0,6/6,1@0,0	もちろん！！
+cap81_00	stage4_captions	2	caption	90D26F:0,0/6,1@0,0	やったね！！
+cap81_01	stage4_captions	2	caption	90D26F:0,1/4,1@0,0	えっ？！
+cap81_02	stage8_captions	2	caption	90D2FD:0,0/10,1@0,0	さぁかんねんおしっ！
+cap81_03	stage8_captions	2	caption	90D2FD:0,1/12,1@0,0	こ　これはおかえしします
+cap81_04	stage8_captions	2	caption	90D2FD:0,2/4,1@0,0	どれどれ
+cap81_05	stage8_captions	2	caption	90D2FD:0,3/4,1@0,0	ああっ！
+cap81_06	stage8_captions	2	caption	90D2FD:0,4/8,1@0,0	なんなのョこれ！
+cap81_07	stage12_captions	2	caption	90D4C1:0,0/11,1@0,0	こんなのらくしょうョ！
+cap81_08	stage12_captions	2	caption	90D4C1:0,1/15,1@0,0	さぁ！！おとなしく　ひでんのしょ
+cap81_09	stage12_captions	2	caption	90D4C1:0,2/5,1@0,0	をだすのよ (continues 81/8 on the same line)
+cap81_10	stage12_captions	2	caption	90D4C1:0,3/15,1@0,0	ひ　ひでんのしょ　は　あそこに
+cap81_11	stage12_captions	2	caption	90D4C1:0,4/9,1@0,0	さぁ！いくわよっ！
+cap81_12	stage16_captions	2	caption	90D754:0,0/16,1@0,0	さぁ！ひでんのしょをだしなさいっ！
+cap81_13	stage16_captions	2	caption	90D754:0,1/9,1@0,0	ああっ！！！！
+cap98_08	ending_captions	2	caption	99ED40:0,0/11,1@0,0	ごっごめんなさいっっ！
+cap98_09	ending_captions	2	caption	99ED40:0,1/7,1@0,0	うわぁぁぁぁっ
+cap98_10	ending_captions	2	caption	99ED40:0,2/12,1@0,0	ついに　とりもどしたね！
+cap98_11	ending_captions	2	caption	99ED40:0,3/7,1@0,0	おやかたさま！
+cap98_12	ending_captions	2	caption	99ED40:0,4/14,1@0,0	ぶじ　とりもどしてきました！
+cap98_13	ending_captions	2	caption	99ED40:0,5/2,1@0,0	うむ
+cap98_14	ending_captions	2	caption	99ED40:0,6/16,1@0,0	そのけがはどうなさったのですか？
+cap98_15	ending_captions	2	caption	99ED40:0,7/12,1@0,0	いや　ちょっとな・・・・

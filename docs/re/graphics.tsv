@@ -1,28 +1,28 @@
 id	blocks	tiles	drawn_as	screen	reach	jp	notes
-title_logo	9ADAC0	rows 0-11 and 16-27	sprites, list 98A564	title	title	おとぼけ忍者コロシアム	logo in two halves; no official English name exists (D5: redraw)
+title_logo	9ADAC0	rows 2-11, rows 16-27 cols 0-7, rows 28-29 cols 0-3	sprites, list 98A564	title	title	おとぼけ忍者コロシアム	logo in two halves; no official English name exists (D5: redraw)
 title_menu	9ADAC0	rows 12-15 and 28-31	sprites, list 98A70F	title menu	title_menu	ＶＳモード / シナリオモード１人 / シナリオモード２人 / パスワード	Push Start and the copyright line are already English
 wallpaper	88B063 8F8002 8EDD1A	88B063+2000, 8F8002 and 8EDD1A row 16-23	BG	behind VS setup, VS results, password and game over	vs_players vs_score_1 password game_over	おとぼけ忍者コロシアム	2-tone logo, same drawing three times
 caution	949EE3	rows 0-9	BG	controller warning	caution	コントローラーとマルチプレイヤー５以外はぬいて下さい	CAUTION is English
 intro_captions	99CAAB	2bpp, 7 strips	BG3, caption table 988648 entries 1-6	intro	cap98_01 to cap98_06	see text.md	8 px glyphs drawn in place, no font
 intro_boom	99CE8E	cols 6-9 rows 0-5	sprites	intro, forest	cap98_01	ボワン	vertical sound effect
 intro_pfft	99B444	Mode 7 tiles 11 12 27 28 44	Mode 7 BG	intro, cave	intro_pfft	プッ	8bpp, map and tiles interleaved
-vs_players	88B063 88E5E8	88B063 rows 0-7, 88E5E8 rows 0-3	BG title, sprites 92C069 92C0BA 92C10B	VS: number of players	vs_players vs_players_3 vs_players_4	参加人数は？ / ２人 ３人 ４人	COM and MAN tags are English
-vs_rounds	88B063 88E5E8	88B063 rows 4-11, 88E5E8 rows 4-11	BG title, sprites 92C1CC 92C25A	VS: number of matches	vs_rounds_1 to vs_rounds_5	何回勝負？ / １回 to ５回	-
+vs_players	88B063 88E5E8	88B063 rows 0-7; 88E5E8 rows 0-3 and 8-11, copied at 88B063 rows 48-51 and 56-59	BG title, sprites 92C069 92C0BA 92C10B	VS: number of players	vs_players vs_players_3 vs_players_4	参加人数は？ / ２人 ３人 ４人	COM and MAN tags are English
+vs_rounds	88B063 88E5E8	88B063 rows 4-11; 88E5E8 rows 4-11, copied at 88B063 rows 52-59	BG title, sprites 92C1CC 92C25A	VS: number of matches	vs_rounds_1 to vs_rounds_5	何回勝負？ / １回 to ５回	-
 vs_ok	88B063	88B063 rows 12-15 cols 4-11	BG	VS: character and stage select	vs_chars vs_stage	決定	-
-vs_start	88E5E8	rows 4-11	sprites, list 92C31F	VS: match card	vs_card_1 to vs_card_5	１回勝負 to ５回勝負	GAME START is English
+vs_start	88E5E8 88B063	88E5E8 rows 4-11, copied at 88B063 rows 52-59	sprites, list 92C31F	VS: match card	vs_card_1 to vs_card_5	１回勝負 to ５回勝負	GAME START is English
 vs_score	84DB54	all	sprites and BG	VS: score sheet	vs_score_1 to vs_score_5	すたあと (right edge, vertical) / 免許皆伝 (left edge, vertical) / １回勝負 to ５回勝負	start line and goal line of a race on scrolls
-vs_winner	8FDAD0	2000-4BFF	sprites, list 92C4BC	VS: winner	vs_winner_0 to vs_winner_3	優勝 / 免許皆伝	4 portraits share it
+vs_winner	8FDAD0	rows 18-35	sprites, list 92C4BC	VS: winner	vs_winner_0 to vs_winner_3	優勝 / 免許皆伝	4 portraits share it
 portrait_out	84A8AB 858002 85B7A6 868002 86B76C 878002 87B6F6 888002 898035 89A511 8ACFA1 8BD9BF 8DB604 8EACE7	bytes 3000-37FF in the VS sets, 2 portraits in the scenario sets	BG	status bar when a player is out	vs_out_a0 to vs_out_a7, vs_out_b0 to vs_out_b7, out_p1 out_p2	キュー / アー / オ	tiny white kana over 32x32 faces: player 1 キュー, 2 a puff only, 3 アー, 4 オ; one copy per tileset
-password_title	8EDD1A 898035	8EDD1A rows 0-9	BG or sprites	password entry	password	ぱすわーど	-
+password_title	8EDD1A	rows 0-11	BG or sprites	password entry	password	ぱすわーど	-
 password_wrong	8EDD1A	rows 10-15	sprites, list 92CE83 area	password entry	password_wrong	ぱすわーどが ちがいます	-
 game_over	8DE68A 8EDD1A	8DE68A rows 0-9 (げむおば and the long mark)	sprites, lists 92CAFC 92CB89 92CC16 92CCA3 92CD30	game over	game_over	げーむ おーばー	5 frames of a bouncing animation
 continue_menu	8EDD1A	rows 10-15	BG or sprites	game over	game_over	ぱすわーど / こんてぃにゅー / おわり	-
 stage4_captions	90D26F	2bpp, 2 strips	BG3, caption table 81A6A8 entries 0-1	cutscene after stage 4	cap81_00 cap81_01	see text.md	-
 stage8_captions	90D2FD	2bpp, 5 strips	BG3, caption table 81A6A8 entries 2-6	cutscene after stage 8	cap81_02 to cap81_06	see text.md	-
-stage8_scroll	968002	rows 14-22 and the right half at 4000	BG	cutscene after stage 8	cap81_06	スカ	dud written on the fake scroll; OH! is English
+stage8_scroll	968002	rows 54-63 cols 4-13 (ス) and rows 14-21 cols 0-7 (カ)	BG	cutscene after stage 8	cap81_06	スカ	dud written on the fake scroll; OH! is English
 stage12_captions	90D4C1	2bpp, 5 strips	BG3, caption table 81A6A8 entries 7-11	cutscene after stage 12	cap81_07 to cap81_11	see text.md	-
 stage16_captions	90D754	2bpp, 2 strips	BG3, caption table 81A6A8 entries 12-13	cutscene after stage 16	cap81_12 cap81_13	see text.md	-
 stage16_helmet	96BB8A	4000 rows 0-4 cols 5-10	BG	cutscene after stage 16	stage16_helmet	悪	kanji for evil on the boss's helmet
 ending_captions	99ED40	2bpp, 8 strips	BG3, caption table 988648 entries 8-15	ending	cap98_08 to cap98_15	see text.md	-
-ending_boom	9B8002	rows 0-19	BG	ending, cliff	ending_boom	ちゅどーん	explosion sound effect
+ending_boom	9B8002	side by side: rows 0-9 cols 10-15, rows 32-41 cols 0-1, rows 10-19 cols 0-5	BG	ending, cliff	ending_boom	ちゅどーん	explosion sound effect
 ending_end	9BA375	4000 rows 13-18	BG or sprites	end card	ending_end	おしまい	credits after it are already in English
