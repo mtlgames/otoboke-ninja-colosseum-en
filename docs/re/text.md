@@ -26,8 +26,20 @@ decoded columns match the shots of the intro, the four cutscenes and the ending)
 u16 tilemap word of the first tile ($3C00 | tile). `$81:A638` clears the line.
 
 Both write consecutive tile numbers into the map at `$7E:F000`, which the NMI uploads to VRAM word `$0800`.
-Room for English: a caption block holds 256 tiles (intro, ending) or 80/32 (cutscenes; the upload size is set in code),
-a screen line is 32 tiles, and the picture leaves rows 20-27 free.
+Room for English: the game uploads 256 tiles for the intro and the ending (VRAM word `$5000`) and 128 for each cutscene
+(`$6000`), whatever the size of the block, so blocks may grow to that. A screen line is 32 tiles; the picture leaves rows
+20-27 free; table 81 can only name even rows.
+
+Clearing a line fills the whole map with one blank tile: 15 for table 98 (`$98:860F`), and for table 81 a word per
+cutscene at `$81:A654` (tiles 6, 11, 11, 23). Some captions are not cleared but drawn over by the next one on the same row
+(81/4, 81/5, 81/6; 81/7, 81/8; 98/9, 98/10; 98/13, 98/14), so a shorter successor must be padded: `COVERS` in
+`tools/captions.py`.
+
+Colours (**verified** on screen, `BLOCKS` in `tools/captions.py`): white is 2 and the shadow 3 in the intro, the other way
+round in the ending and the last three cutscenes; the first cutscene has white 2 and no shadow (3 is blue).
+
+English captions: `tools/captions.py` typesets `script/text.tsv` with `gfx/font8.txt` (8 px, proportional) into new strips
+and rewrites both tables. 81/9 moves to row 22, under 81/8.
 
 | Entry | Block | Tiles | Col,row | Japanese |
 |---|---|---|---|---|

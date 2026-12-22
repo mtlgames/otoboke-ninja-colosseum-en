@@ -15,4 +15,9 @@ One line each: the reference file it belongs in, then the fact.
 - pipeline.md §Identity: a pointer writer passes an identity test without doing anything. Build a ROM with every block moved and the old copies blanked, warp to every scene and compare the proof shots with the original run (`tools/cmp_states.py`).
 - graphics.md §Survey: rows named by eye missed part of a word (a 2-tile strip stored 20 rows further on) and a second copy of a label sheet. Lay each label out as on the screen (sprite list, tilemap from a VRAM dump) and search every block for its tiles before calling the survey done.
 - graphics.md §Edit and re-import: indexed PNGs whose pixel value is the colour number need no palette matching and round-trip byte for byte; palettes are then for viewing only.
+- pipeline.md §Marker: a game whose text is all pictures gets a marker build too: frame every region on its last pixel and write its name inside. It showed which of two identical copies of a tile sheet a screen really reads (one is loaded over the other in VRAM).
+- pipeline.md §Marker: pre-drawn captions may be drawn over each other without clearing: a shorter English line leaves the ends of the last one standing. List the clears next to the draws, pad the rest.
+- graphics.md §Edit and re-import: check the palette bits of every map cell a label covers, also the cells that are empty in Japanese: one had the wrong palette and nobody could see it.
+- platform-snes.md: the metasprite format's size bit may be unused by the label you replace: one 32x32 sprite per letter instead of four 16x16 let a longer word fit the original list.
+- emulator-qa.md §Debug tool: don't rebuild a ROM while `scene_states.py` tours it; with a full machine-wide slot queue, tour the scenes that show text first and the rest in a second run.
 - pipeline.md §Extract: transcribe captions from a zoomed emulator shot, not only from the tile strip: the game's own length table cut the last character off five lines.

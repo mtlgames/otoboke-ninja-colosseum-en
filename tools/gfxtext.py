@@ -3,8 +3,10 @@
     python -X utf8 tools/gfxtext.py extract [OUTDIR]    gfx/regions.tsv -> work/gfx/jp/<region>.png (original art, not in git)
     python -X utf8 tools/gfxtext.py sheet OUT.png [NAME ..]    labelled montage of the regions (or of those named)
 
-An English picture is gfx/en/<region>.png, same size, indexed ("P") like the extracted one: a pixel's value is its colour
-number, 0 (purple) = transparent. build.py writes every picture there into its blocks through edits().
+An English picture is gfx/en/<region>.png, indexed ("P") like the extracted one: a pixel's value is its colour number,
+0 (purple) = transparent. It is as large as the extracted one, or as the region's row in gfx/regions_en.tsv where English
+needs another cut (tools/layout.py sets the words of those). build.py writes every picture there into its blocks. Captions
+are not drawn by hand: tools/captions.py.
 
 gfx/regions.tsv: region, rows (ids in docs/re/graphics.tsv), bpp (2, 4, or m7 = Mode 7), pal (gfx/palettes.tsv), pieces, notes.
 A piece is SRC[=SRC..]/w,h@X,Y in 8x8 tiles: SRC = BLOCK:x,y in the 16-tile-wide sheet of an unpacked block, @X,Y = its
@@ -48,9 +50,14 @@ def piece(s):
     return Piece([(int(b, 16), *pair(xy)) for b, xy in srcs], *pair(size), *pair(at))
 
 
-def regions():
+def english():
+    """The regions that English pictures are drawn for: a row of regions_en.tsv replaces the Japanese one of that name."""
+    return regions() | regions(GFX / "regions_en.tsv")
+
+
+def regions(path=GFX / "regions.tsv"):
     out = {}
-    for r in tsv(GFX / "regions.tsv"):
+    for r in tsv(path):
         if r["region"] in out:
             raise ValueError(f"region {r['region']} is listed twice")
         out[r["region"]] = Region(r["rows"].split(), 8 if r["bpp"] == "m7" else int(r["bpp"]), r["pal"],
@@ -133,20 +140,27 @@ def insert(name, region, im, blocks):
         raise ValueError(f"{name}: pixels at {rest.getbbox()} lie on no tile of the region")
 
 
-def edits(rom, folder=GFX / "en"):
-    """{cpu address: unpacked bytes} of every block that a picture in `folder` changes."""
-    known, blocks = regions(), {}
+def load(folder=GFX / "en"):
+    out = {}
     for path in sorted(folder.glob("*.png")):
-        if path.stem not in known:
-            raise ValueError(f"{path.name}: no such region in gfx/regions.tsv")
-        region = known[path.stem]
-        for p in region.pieces:
+        with Image.open(path) as im:
+            im.load()
+            out[path.stem] = im
+    return out
+
+
+def edits(rom, pictures, known):
+    """{cpu address: unpacked bytes} of every block that one of `pictures` ({region: image}) changes."""
+    blocks = {}
+    for name, im in pictures.items():
+        if name not in known:
+            raise ValueError(f"{name}: no such region in gfx/regions.tsv or regions_en.tsv")
+        for p in known[name].pieces:
             for b, _, _ in p.srcs:
                 if b not in blocks:
                     blocks[b] = bytearray(lzss.unpack(rom, b))
-        with Image.open(path) as im:
-            insert(path.stem, region, im, blocks)
-    return {b: bytes(d) for b, d in blocks.items()}
+        insert(name, known[name], im, blocks)
+    return blocks
 
 
 def extract(rom, folder):

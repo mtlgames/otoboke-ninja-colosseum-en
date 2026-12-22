@@ -2,7 +2,7 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 5. Engine spike and marker build, not started. Last build: identical to the dump (2026-12-23).
+- **Phase:** 6. Translate, not started. Last build: identical to the dump, no English in it yet (2026-12-23).
 - **Done:**
   - Phase 0 (setup): `rom.sha1`, pre-commit hook, build/check/smoke, MesenCE qa-3, asar 1.91, flips 198. Original dump
     passes `--selfcheck`; the in-session guard canary was blocked; Enter in the Mesen window acts as Start. A fresh
@@ -25,14 +25,21 @@ Updated at the end of every session. Keep it to what the next session needs; his
     `gfx/en/` into every copy, and `build.py` calls it. `tests/test_gfxtext.py`: byte-exact round trip, survey covered,
     captions match the game's tables, no stray copy of a label. It found two survey gaps, now fixed: the middle of
     ちゅどーん and a second copy of the VS labels. Struck-through test pictures showed up right in 6 scenes.
-- **Next:** phase 5. Pick the caption font and draw captions from text (new tile strips and both placement tables, not PNGs
-  drawn by hand); decide per label group whether English fits the letter stock or needs new sprite lists or tilemaps
-  (`docs/re/graphics.md`, Drawing notes). Marker build = every region shows its id; measure each `box` of `text.tsv` in
-  the game, fill `max`, write `docs/boxes.tsv`.
+  - Phase 5 (engine and marker build): captions are typeset from `en` of `script/text.tsv` with `gfx/font8.txt`
+    (`tools/captions.py`: new strips, both placement tables, colours per scene). Labels that English lays out differently have
+    their cut in `gfx/regions_en.tsv` and their sprite lists and tilemaps in `tools/layout.py`, all in place, no new code in the
+    ROM. `build.py --marker` shows every id at full box size: all 107 scenes toured, every box framed, the glyph torture lines
+    (cap98_12, 14, 15) read right; the 27 scenes without text look like the original's (in 12 stages the enemies stand
+    elsewhere, probably because loading takes a few frames more or less). Budgets: `max` in `script/text.tsv`, notes
+    and shots in `docs/boxes.tsv`, gate `tools/box_gate.py`.
+- **Next:** phase 6. Fill `en` for the captions (all of a block or none; `python -X utf8 tools/captions.py` lists widths and
+  fails on overflow) and the labels, glossary first; then draw the label pictures into `gfx/en/<region>.png` (`region` names
+  and canvas sizes from `gfxtext.english()`, i.e. `regions_en.tsv` over `regions.tsv`; palettes and style from
+  `work/gfx/jp/`). `tools/batches.py` still has to be copied from the skill and set up. Wording the layouts were cut for:
+  VS MODE / SCENARIO MODE 1P, 2P / PASSWORD; HOW MANY PLAYERS? with "2P"; HOW MANY WINS? with WIN (1) and WINS (2-5); match card
+  "3 WIN MATCH"; score edges START and one vertical word for 免許皆伝; GAME OVER from the letters G A M E O V R; PASSWORD,
+  CONTINUE, WRONG, END. `vs_digits` gets no picture (numerals stay); the wallpaper copies the logo.
 - **Speakers** in `text.tsv` are read off the pictures, not proven: which of the two girls talks is left open (`kunoichi`).
-- **For phases 5-7:** captions can grow: a line holds 32 tiles, placement comes from two small tables. Labels are
-  sprites or backgrounds: redraw inside the tile layout or write new sprite lists in expansion banks. `repack()` starts
-  filling at `$A0:8000`, so place such lists after its blocks or from the top (`$BF`) down.
 - **For phase 9:** warp.lua has no god mode; add one for the playtesters if they need it (RAM table in `engine.md`).
 - **Open bugs:** none.
 - **Waiting on the user:** nothing.

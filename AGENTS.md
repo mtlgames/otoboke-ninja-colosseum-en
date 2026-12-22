@@ -9,13 +9,14 @@ Skill: translate-retro-game (Claude Code: plugin, enabled in .claude/settings.js
 - Smoke:    `python -X utf8 tools/skill.py emu.py build/otoboke_en.sfc --out work/qa/smoke --route tools/routes/boot.txt --smoke` (`tools/skill.py NAME.py ARGS` runs any skill script)
 - Warp:     `python -X utf8 tools/skill.py emu.py build/otoboke_en.sfc --out work/qa/warp --script tools/debug/warp.lua --var "SCENE='name'" --frames 14000 --smoke` (stops by itself at the scene, shot in `final.png`; `--var STAY=1 --shot-every 60 --sheet` plays on; scenes and captions: `tools/debug/scenes.tsv`; never ask the user to play to a scene)
 - Scenes:   `python -X utf8 tools/skill.py scene_states.py regen tools/debug/scenes.tsv --rom build/otoboke_en.sfc --warp tools/debug/warp.lua --out work/states --jobs 8 --frames 14000` (all states and proof shots after a font, code or graphics change; `--resume` continues a stopped run)
+- Marker:   `python -X utf8 build.py --marker` -> build/otoboke_marker.sfc (every text shows its id); `python -X utf8 tools/box_gate.py` checks boxes and caption widths; `python -X utf8 tools/captions.py` lists caption widths
 - Release:  `python -X utf8 tools/release.py --version X.Y` (from phase 9; patch + verify; never publish without the user)
 - Clean:    `python -X utf8 tools/clean.py` (published projects: lists rebuildable/downloadable files; `--yes` deletes)
 
 ## Paths
 - Original ROM: `rom/Otoboke Ninja Colosseum (Japan).sfc` (1 MiB LoROM, no header, no SRAM; gitignored; SHA-1 in `rom.sha1`, checked by `tools/check_rom.py`). Savestates: `work/states/`. Proof shots: `work/qa/shots/`; `docs/screenshots/` holds only the 4 project-page images.
 - Emulator: this repo's own copy in `tools/mesen/` (MesenCE `qa-3`, https://github.com/mtlgames/MesenCE/releases/download/qa-3/Mesen_qa-3_Windows.zip; gitignored). Assembler `tools/asar/` (v1.91), patcher `tools/flips/` (v198). All three: `python -X utf8 tools/skill.py fetch_emu.py mesen|asar|flips`.
-- Text: `script/text.tsv` (one row per caption or label). It is all graphics: `gfx/regions.tsv` maps it to tiles, `python -X utf8 tools/gfxtext.py extract` writes the originals to `work/gfx/jp/`, the English pictures go in `gfx/en/`. Glossary: `glossary.md`. RE notes index: `docs/re/README.md`. Fonts and their licences: `docs/fonts.md`.
+- Text: `script/text.tsv` (one row per caption or label; `max` = pixels, notes in `docs/boxes.tsv`). Captions are typeset from its `en` column (`tools/captions.py`, `gfx/font8.txt`). Labels are pictures: `gfx/regions.tsv` maps them to tiles, `gfx/regions_en.tsv` + `tools/layout.py` where English is laid out differently, `python -X utf8 tools/gfxtext.py extract` writes the originals to `work/gfx/jp/`, the English pictures go in `gfx/en/`. Glossary: `glossary.md`. RE notes index: `docs/re/README.md`. Fonts and their licences: `docs/fonts.md`.
 
 ## Rulings
 - Edit source files (.py .lua .asm .tbl .json) only with the file-edit tool; scripts here read and analyse, never `.replace()` and write back.

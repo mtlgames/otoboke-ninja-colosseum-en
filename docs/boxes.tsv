@@ -1,0 +1,35 @@
+# group	wrap	line_max (px)	shot	note
+caption_98	px	240	work/qa/shots/marker/cap98_02.png	one line of the 8 px font (tools/captions.py), centred; rows 20 and 22; 240 tiles for the 6 or 8 captions of a scene
+caption_81	px	240	work/qa/shots/marker/cap81_00.png	same; the captions of one cutscene share 127 tiles (5 captions: 25 tiles, about 190 px each on average)
+title_logo	px	192x112	work/qa/shots/marker/title_menu.png	three pieces: 128x80, 64x96 and 32x16 (the tail of the chain)
+menu_vs	px	72x16	work/qa/shots/marker/title_menu.png	VS 32 px, MODE 48 px
+menu_scenario_1p	px	144x16	work/qa/shots/marker/title_menu.png	SCENARIO 80 px, MODE 48 px, 1P 16 px
+menu_scenario_2p	px	160x16	work/qa/shots/marker/title_menu.png	SCENARIO 80 px, MODE 48 px, 2P 32 px
+menu_password	px	80x16	work/qa/shots/marker/title_menu.png	PASSWORD
+caution	px	128x64	work/qa/shots/marker/caution.png	the frame of its wall tiles shows up elsewhere on the wall: keep the texture tiles named in regions.tsv
+intro_boom	px	32x48	work/qa/shots/marker/cap98_01.png	sprites over the picture
+intro_pfft	px	16x24	work/qa/shots/marker/intro_pfft.png	Mode 7 tiles
+vs_players_title	px	192x32	work/qa/shots/marker/vs_players.png	the last 32 px (question mark) also end vs_rounds_title
+vs_players	px	32x32	work/qa/shots/marker/vs_players.png	the unit behind the digit; the digits stay
+vs_rounds_title	px	160x32	work/qa/shots/marker/vs_rounds_1.png	128 px of its own and the shared question mark
+vs_rounds	px	32x32	work/qa/shots/marker/vs_rounds_2.png	the unit; row 1 has a picture of its own, shared with the match card
+vs_ok	px	64x32	work/qa/shots/marker/vs_chars.png	on the button
+vs_match	px	96x32	work/qa/shots/marker/vs_card_1.png	unit 32 px and match 64 px behind the digit
+score_start	px	16x128	work/qa/shots/marker/vs_score_1.png	vertical
+score_goal	px	16x128	work/qa/shots/marker/vs_score_1.png	vertical
+score_rounds	px	96x32	work/qa/shots/marker/vs_score_1.png	behind the digit
+winner_yusho	px	128x48	work/qa/shots/marker/vs_winner_0.png	the upper right 16x16 cell is not usable
+winner_menkyo	px	224x48	work/qa/shots/marker/vs_winner_0.png	x 16-240 on the screen
+out_1	px	32x32	work/qa/shots/marker/vs_out_a0.png	a tiny word over the face
+out_3	px	32x32	work/qa/shots/marker/vs_out_b0.png	a tiny word over the face
+out_4	px	32x32	work/qa/shots/marker/vs_out_b0.png	a tiny word over the face
+game_over	px	28x32	work/qa/shots/marker/game_over.png	per letter; the words are 236 px wide
+password_title	px	192x32	work/qa/shots/marker/password.png	one picture
+password_wrong	px	160x16	work/qa/shots/marker/password_wrong.png	WRONG 64 px and PASSWORD 96 px
+continue_password	px	96x16	work/qa/shots/marker/game_over.png	-
+continue_continue	px	96x16	work/qa/shots/marker/game_over.png	-
+continue_end	px	64x16	work/qa/shots/marker/game_over.png	-
+stage8_scroll	px	144x80	work/qa/shots/marker/cap81_06.png	pieces 80x80 and 64x64; the first one is mirrored behind the second: no ink in its left 16 and top 16 px
+stage16_helmet	px	48x40	work/qa/shots/marker/stage16_helmet.png	-
+ending_boom	px	112x72	work/qa/shots/marker/ending_boom.png	over the explosion
+ending_end	px	128x48	work/qa/shots/marker/ending_end.png	-

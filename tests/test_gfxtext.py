@@ -43,7 +43,7 @@ def regions():
 
 def test_pictures_go_back_byte_for_byte(rom, blocks, regions, tmp_path):
     assert gfxtext.extract(rom, tmp_path) == len(regions)
-    edits = gfxtext.edits(rom, tmp_path)
+    edits = gfxtext.edits(rom, gfxtext.load(tmp_path), regions)
     assert set(edits) == {b for r in regions.values() for p in r.pieces for b, _, _ in p.srcs}
     for b, data in edits.items():
         assert data == blocks[b], f"{b:06X}"
@@ -63,7 +63,7 @@ def test_every_tile_is_written_from_its_picture(rom, blocks, regions, tmp_path):
             tile.putdata([v ^ (1 << region.bpp) - 1 for v in tile.tobytes()])
             im.paste(tile, box)
         im.save(path)
-    edits = gfxtext.edits(rom, tmp_path)
+    edits = gfxtext.edits(rom, gfxtext.load(tmp_path), regions)
     allowed = {}
     for region in regions.values():
         for _, _, srcs in gfxtext.cells(region):
@@ -88,7 +88,7 @@ def test_bad_pictures_are_refused(rom, regions, tmp_path):
         folder.mkdir()
         im.save(folder / name)
         with pytest.raises(ValueError):
-            gfxtext.edits(rom, folder)
+            gfxtext.edits(rom, gfxtext.load(folder), regions)
 
 
 def test_regions_and_text_cover_the_survey(regions):

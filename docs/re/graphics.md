@@ -31,5 +31,18 @@ blocks were read by eye a second time in phase 4.
 
 Drawing notes:
 - Regions built from shared letters (`title_menu`, `vs_units`, `vs_digits`, `vs_rounds_title`, `big_kana_*`, `small_kana`)
-  are letter stocks, not finished words: the English words need new sprite lists or tilemaps.
+  are letter stocks, not finished words. English cuts them into words instead: `gfx/regions_en.tsv` (its rows replace those
+  of `regions.tsv`) says which tiles hold which word, `tools/layout.py` writes the sprite lists and tilemaps, all in place of
+  the originals. **Verified** with the marker build (`build.py --marker`: each region shows its name in a frame).
+- Sizes, with the scene that shows each: `docs/boxes.tsv`. The digits 1-5 (`vs_digits`, top of `score_rounds`) stay as
+  they are: draw no English picture for `vs_digits`.
+- The VS setup screens load `$88:E5E8` over rows 48-63 of `$88:B063` in VRAM, so 人, 勝負 and one 回 on the background are the
+  tiles that the match card uses as sprites. English: 1回 and the card share one unit picture (`vs_units`), the title of the
+  rounds screen has its own right half.
+- Tilemaps: `$94:93C8` VS setup (left page players, right page rounds, lower half character select), `$94:B6D5` left page
+  game over menu, right page password. Both screens use 16x16 cells, so words sit on a 16 px grid.
+- Blank parts of three Japanese pictures are in use elsewhere, so English must stay off them (`regions_en.tsv` leaves the
+  first two out): the upper right 16x16 cell of 優勝 fills the winner screen's background, the top 8 px of ちゅどーん show
+  below the thief before the blast, and the left piece of the スカ scroll appears mirrored at the right end.
+- The game over lists `$92:CAFC`-`$92:CD30` are five frames of a wave; English uses one 32x32 sprite per letter.
 - `caution`: nine of its tiles also fill the wall around the text.
