@@ -13,7 +13,12 @@ helps most.
 
 | Part | Status |
 |---|---|
-| Whole game | Not translated yet (reverse engineering and repacking done) |
+| Story captions (intro, boss scenes, ending) | English |
+| Title menu, VS mode, game over and password screens | English |
+| Sound effects and words drawn into pictures | English |
+| Credits, TIME, PAUSE | English in the original |
+| Title logo and its copy in the menu wallpaper | Japanese (no official English logo exists) |
+| Brush mark on the floor of the last arena, tiny marks on the thief's helmet in three far shots | Japanese (scenery, too small to read) |
 
 ## What's here
 
@@ -38,7 +43,8 @@ Needs Python 3.12+ with Pillow (`pip install pillow pytest`) and your own dump o
 git clone https://github.com/mtlgames/otoboke-ninja-colosseum-en
 cd otoboke-ninja-colosseum-en
 # copy your dump to: rom/Otoboke Ninja Colosseum (Japan).sfc
-#   (1048576 bytes, SHA-1 3c11d009a98f659241698e9b01d3b0429137f5e0; the build refuses any other dump, see rom.sha1)
+#   (1048576 bytes, CRC32 ADE02A40, MD5 bdd633e89898384c840efbb847af63cd,
+#   SHA-1 3c11d009a98f659241698e9b01d3b0429137f5e0; the build refuses any other dump, see rom.sha1)
 python -X utf8 build.py                                # -> build/otoboke_en.sfc
 python -X utf8 tools/check.py                          # tests + text lint
 ```

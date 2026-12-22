@@ -38,7 +38,7 @@ def big_kana_over(rom, patches, block):
     """GAME OVER from 32x32 sprites; a wave runs through the letters, from the middle outwards like the original's."""
     letters = dict(zip("GAMEOVR", (0x40, 0x44, 0x48, 0x4C, 0x80, 0x84, 0x88)))
     attr = rom[lzss.off(OVER_LISTS[0]) + 4]
-    wave = (0, 2, 6, 12, 20)  # how deep a letter hangs, by frame less its distance from the middle
+    wave = (0, 2, 5, 10, 16)  # how deep a letter hangs, by frame less its distance from the middle; 20 covers PASSWORD below
     for frame, at in enumerate(OVER_LISTS):
         out = b""
         for i, c in enumerate("GAMEOVER"):

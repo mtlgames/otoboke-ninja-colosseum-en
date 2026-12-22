@@ -2,7 +2,7 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 9. Release, not started. Phase 8 passed on 2026-12-23: all text and labels in English, toured and reviewed.
+- **Phase:** 9. Release, passed on 2026-12-23: v1.0 built and verified (patched ROM SHA-1 22c126d9), not published.
 - **Done:**
   - Phase 0 (setup): `rom.sha1`, pre-commit hook, build/check/smoke, MesenCE qa-3, asar 1.91, flips 198. Original dump
     passes `--selfcheck`; the in-session guard canary was blocked; Enter in the Mesen window acts as Start. A fresh
@@ -52,12 +52,14 @@ Updated at the end of every session. Keep it to what the next session needs; his
     WINS read as stripes (redrawn), WINNER and the match headings off the middle, two-coloured EVIL, and the faces on the game over
     menu 8 px left of PASSWORD (one operand, `layout.FACES_X`). The light stripes over the stage 8 scroll came from the warp, not
     the game: cutscene warps now go through the boss. No stress saves: the game has no save, names or variable text.
-- **Next:** phase 9: `tools/release.py` (copy it from the skill), README, playtest by agents on the release candidate. Any change of
-  graphics or code makes every sheet stale: run the tour again (10 to 25 minutes), then `review_tour.py` with a new name; sheets
-  with the same pixels keep their verdict.
+  - Phase 9 (release): `tools/release.py --version 1.0` passes and writes `release/Otoboke_Ninja_Colosseum_EN_v1.0.zip` (patch and
+    `docs/release-readme.txt`). Three agent playtesters played the scenario to the credits, two-player mode, game over with
+    passwords, and VS (`docs/bugs.md`: one small overlap, fixed). `tools/debug/cheat.lua` lets a tester win with Select.
+- **Next:** nothing left to build. Publishing v1.0 is the owner's call (D9). Any later change of graphics or code makes every
+  sheet stale: run the tour again (10 to 25 minutes), then `review_tour.py` with a new name (sheets with the same pixels keep
+  their verdict), then the release with `--force` or a new version.
 - `gfx/en/` keeps pieces of the original art where a label sits in a picture (faces, helmet, scroll, blast, question mark).
 - **Speakers** in `text.tsv` are read off the pictures, not proven: which of the two girls talks is left open (`kunoichi`).
-- **For phase 9:** warp.lua has no god mode; add one for the playtesters if they need it (RAM table in `engine.md`).
 - **Open bugs:** none.
 - **Waiting on the user:** the title logo and its wallpaper copy stay Japanese, as D5 says for a game without an official English
   logo (D10). Say so if you want an English logo drawn instead; work goes on without an answer. Same for the brush mark 吽 on the

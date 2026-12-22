@@ -2,6 +2,9 @@
 
 One line each: the reference file it belongs in, then the fact.
 
+- emulator-qa.md §Agent playtest: a "Select wins this" cheat (poke the step after a stage, a boss or a match) let one tester see a whole action game in 43 calls. Poke only players still in: a second knock-out broke the players-left count and the round never ended.
+- pipeline.md §Release: `release.py` refuses to overwrite its own output, so the check in `status.json` that a harness runs again needs `--force`.
+
 - translation.md §Story pass: `qa_gate.py check` hashes the chapter files, not the script, so a row added after the pass goes unnoticed until `batches.py chapters` and `qa_gate.py init` run again.
 - setup.md: the skill's `tools/skill.py` ignores arguments and exits 0, so `python tools/skill.py emu.py ... --smoke` reads as a pass without running anything. This repo's copy runs the named script.
 - setup.md: the template's `.gitignore` ignores `tools/emu-config/` through `tools/*/`; add `!tools/emu-config/`.
