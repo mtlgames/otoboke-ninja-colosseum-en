@@ -60,6 +60,5 @@ a screen line is 32 tiles, and the picture leaves rows 20-27 free.
 | 98/14 | 99ED40 | 96-111 | 8,20 | そのけがはどうなさったのですか？ |
 | 98/15 | 99ED40 | 112-123 | 8,22 | いや　ちょっとな・・・・ |
 
-Entry 98/7 has length 0 and 98/10 has no direct `LDA #10 : JSR` caller found, but its line shows in the ending (shot
-`f_m8` f780). Speakers: the blue-haired and the blonde kunoichi, the masked thief, the clan master in the ending.
+Entry 98/7 has length 0. Every other entry is drawn by the game and has its own warp scene (`cap98_10` = 98/10). Speakers: the blue-haired and the blonde kunoichi, the masked thief, the clan master in the ending.
 らん (Ran) is the only character name in the game's text.

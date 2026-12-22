@@ -8,3 +8,6 @@ One line each: the reference file it belongs in, then the fact.
 - pipeline.md §Recon: scanning every offset for size-prefixed LZSS blocks finds them all when "stream end and unpacked size both match exactly" is required; accepting short output let 39 false blocks in.
 - graphics.md §Survey: Mode 7 graphics are 8bpp with map and tiles interleaved, so planar sheets show stripes. Take the odd bytes and render 64-byte linear tiles; a sound effect was hidden there.
 - emulator-qa.md §Agent playtest: `play.py` with `--state` starts a session only without presses; send the first presses in a second call.
+- emulator-qa.md §Debug tool: `scene_states.py` lets the warp script end the run (`L.stop()` once the scene has settled): one generous `--frames` cap then fits every scene, short scenes stay short and the proof shot lands on the right frame.
+- emulator-qa.md §Debug tool: forcing a scene straight from the title kept the title's colour math and tinted it; enter through a step that resets the PPU, and compare one warped screen with the same screen reached normally.
+- emulator-qa.md §Debug tool: a boss may reuse the VRAM of the stage before it: a direct warp shows garbage tiles that look like a broken build. Load the stage before, then run its stage-clear step.
