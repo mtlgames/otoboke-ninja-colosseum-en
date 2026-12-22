@@ -6,7 +6,7 @@ Skill: translate-retro-game (Claude Code: plugin, enabled in .claude/settings.js
 - Hooks:    `git config core.hooksPath tools/hooks` (once per clone)
 - Build:    `python -X utf8 build.py`        -> build/otoboke_en.sfc (checks the dump against `rom.sha1` first)
 - Check:    `python -X utf8 tools/check.py`  (tests + lint; the pre-commit hook runs this)
-- Smoke:    `python -X utf8 tools/skill.py emu.py build/otoboke_en.sfc --out work/qa/smoke --route tools/routes/boot.txt --smoke` (`tools/skill.py <script> <args>` runs any skill script)
+- Smoke:    `python -X utf8 tools/skill.py emu.py build/otoboke_en.sfc --out work/qa/smoke --route tools/routes/boot.txt --smoke` (`tools/skill.py NAME.py ARGS` runs any skill script)
 - Warp:     `python -X utf8 tools/skill.py emu.py build/otoboke_en.sfc --out work/qa/warp --script tools/debug/warp.lua --var "SCENE='name'" --frames 900 --sheet` (from phase 2; scenes: `tools/debug/scenes.tsv`; never ask the user to play to a scene)
 - Release:  `python -X utf8 tools/release.py --version X.Y` (from phase 9; patch + verify; never publish without the user)
 - Clean:    `python -X utf8 tools/clean.py` (published projects: lists rebuildable/downloadable files; `--yes` deletes)
