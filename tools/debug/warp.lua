@@ -1,7 +1,10 @@
 -- Debug warp: from a cold boot to any scene or caption by name (scene list and flags: scenes.tsv; RAM: docs/re/engine.md).
 --   python -X utf8 tools/skill.py emu.py build/otoboke_en.sfc --out work/qa/warp --script tools/debug/warp.lua
 --     --var "SCENE='stage5'" --frames 4000 --smoke
--- The run stops by itself once the scene has settled; --var STAY=1 plays on to --frames, --var TRACE=1 logs scene bytes.
+-- The run stops by itself once the scene has settled; --var STAY=1 plays on to --frames, --var TRACE=1 logs scene bytes,
+-- --var TAKE=n --var EVERY=m takes n shots m frames apart from there and then stops (tools/tour.py),
+-- --var TAP=n presses A every n frames meanwhile.
+-- "TEXT <address>" lines name each caption entry drawn and each block unpacked, for textcover.py (build/strings.tsv).
 -- A scene is a list of steps, each run once its condition holds: at = prefix of "main/step/inner" ($7E:067E-0680, hex),
 -- cap = "table/entry" of a caption the game has just drawn; wait = frames the condition must hold (after a cap: frames
 -- since it was drawn); then poke = RAM writes, press = buttons.
@@ -10,9 +13,22 @@ local function peek(a) return emu.read(a, mem) end
 local function mode() return string.format("%02X/%02X/%02X", peek(0x67E), peek(0x67F), peek(0x680)) end
 
 -- Caption draw routines, A = table entry: the game's only "text boxes" (docs/re/text.md).
-local drawn = {}
-for tbl, pc in pairs({ ["98"] = 0x9885BB, ["81"] = 0x81A65C }) do
-  L.on_exec(pc, pc, function() drawn[string.format("%s/%d", tbl, emu.getState()["cpu.a"] & 0xFF)] = true end)
+local drawn, shown = {}, {}
+local function text(a)
+  if not shown[a] then shown[a] = true; L.log(string.format("TEXT %06X", a)) end
+end
+for tbl, t in pairs({ ["98"] = { 0x9885BB, 0x988648, 4 }, ["81"] = { 0x81A65C, 0x81A6A8, 5 } }) do
+  L.on_exec(t[1], t[1], function()
+    local n = emu.getState()["cpu.a"] & 0xFF
+    drawn[string.format("%s/%d", tbl, n)] = true
+    text(t[2] + t[3] * n)
+  end)
+end
+for _, pc in ipairs({ 0x81860A, 0x8184F6 }) do  -- the two unpack routines: A = bank, X = address (docs/re/compression.md)
+  L.on_exec(pc, pc, function()
+    local s = emu.getState()
+    text((s["cpu.a"] & 0xFF) << 16 | s["cpu.x"])
+  end)
 end
 
 local function join(...)
@@ -52,13 +68,20 @@ local function vs(players, rounds, stage, char)
 end
 -- From the scenario's own set-up (05/02 = PPU and players initialised) into one of its steps
 local function scenario(menuSteps, step, stage) return join(menuSteps, { { at = "05/02", poke = go(5, step, 0, { [0x728] = stage }) } }) end
-local function cut(stage) return scenario(ONE, 0x10, stage) end
+-- a boss uses the tiles of the stage before it: load that one, then run the stage-clear step to its end ($13D7 = timer)
+local BEFORE = { [4] = 2, [8] = 7, [12] = 11, [16] = 15 }
+local function boss(n)
+  return join(scenario(ONE, 2, BEFORE[n]), { { at = "05/05", wait = 30, poke = go(5, 6, 0, { [0x13D7] = 0xE0 }) },
+    { at = "05/09", wait = 60 } })
+end
+-- a cutscene from its boss, as in the game: straight from the set-up, stripes of stale tiles cover the one of stage 8
+local function cut(n) return join(boss(n), { { poke = go(5, 0x10, 0) } }) end
 local ENDING = scenario(ONE, 0x0F, 17)
 
 -- Player states: 0 alive, 2 stunned, 4 dying, FF out. VS keeps them 1 byte apart, the scenario 2.
-local function vsKill(a, b)
+local function vsKill(...)
   local t = {}
-  for _, p in ipairs({ a, b }) do t[0x742 + p], t[0x747 + p], t[0x74C + p], t[0x73D + p] = 4, 2, 0, 0x15 end
+  for _, p in ipairs({ ... }) do t[0x742 + p], t[0x747 + p], t[0x74C + p], t[0x73D + p] = 4, 2, 0, 0x15 end
   return t
 end
 local function kill(p)  -- $0CF0 = lives left: 0 = no respawn; $074C = frames until out
@@ -92,15 +115,21 @@ local SCENES = {
   ending_end = join(ENDING, { { at = "08/12", wait = 60 } }),
   credits = join(ENDING, { { at = "08/16", wait = 1000 } }),
   credits_logo = join(ENDING, { { at = "09/0F" } }),
+  -- played out from here on, for the screens between scenes (flows.tsv)
+  flow_intro = { { at = "00/02", poke = go(1, 0, 0) } },
+  flow_ending = ENDING,
+  flow_match = join(vs(4, 1, 0), { { at = "04/04", wait = 60, poke = vsKill(1, 2, 3) } }),
+  flow_round = join(vs(4, 2, 0), { { at = "04/04", wait = 60, poke = vsKill(1, 2, 3) } }),
+  flow_time_vs = join(vs(4, 1, 0), { { at = "04/04", wait = 60, poke = { [0x724] = 0, [0x725] = 3 } } }),  -- clock: 3 seconds left
+  flow_time = join(ONE, { { at = "05/05", wait = 60, poke = { [0x724] = 0, [0x725] = 3 } } }),
+  flow_clear = join(ONE, { { at = "05/05", wait = 60, poke = go(5, 6, 0) } }),
+  flow_game_over = join(ONE, { { at = "05/05", wait = 60, poke = kill(0) }, { at = "05/16", wait = 120, press = "a" } }),
 }
+for _, n in ipairs({ 4, 8, 12, 16 }) do SCENES["flow_cut" .. n] = cut(n) end
 for _, n in ipairs({ 0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 }) do  -- the game skips stage 3
   SCENES["stage" .. n] = join(scenario(ONE, 2, n), { { at = "05/05", wait = 60 } })
 end
--- a boss uses the tiles of the stage before it: load that one, then run the stage-clear step to its end ($13D7 = timer)
-for n, before in pairs({ [4] = 2, [8] = 7, [12] = 11, [16] = 15 }) do
-  SCENES["boss" .. n] = join(scenario(ONE, 2, before), { { at = "05/05", wait = 30, poke = go(5, 6, 0, { [0x13D7] = 0xE0 }) },
-    { at = "05/09", wait = 60 } })
-end
+for n in pairs(BEFORE) do SCENES["boss" .. n] = boss(n) end
 SCENES.boss17 = join(cut(16), { { at = "05/09", wait = 60 } })  -- follows the cutscene directly
 for n = 1, 5 do
   SCENES["vs_rounds_" .. n] = join(ROUNDS, up(n - 1))
@@ -129,13 +158,18 @@ captions(cut(16), "81", 12, 13)
 captions(ENDING, "98", 8, 15)
 
 local steps = SCENE and (SCENES[SCENE] or error("warp.lua: no scene " .. tostring(SCENE))) or {}
-local i, held, seen, last = 1, 0, {}, nil
+local i, held, seen, last, arrived = 1, 0, {}, nil, nil
 L.on_frame(function(n)
   if TRACE and mode() ~= last then last = mode(); L.log("f" .. n .. " " .. last) end
   for c in pairs(drawn) do
     if TRACE and not seen[c] then L.log("f" .. n .. " caption " .. c) end
     seen[c], drawn[c] = seen[c] or n, nil
   end
+  if TAKE and arrived and (n - arrived) % EVERY == 0 then
+    L.shot(string.format("f%06d.png", n - arrived))
+    if n - arrived >= EVERY * (TAKE - 1) then arrived = nil; L.stop() end
+  end
+  if TAP and arrived and n > arrived and (n - arrived) % TAP == 0 then L.press("a", 4) end
   local s = steps[i]
   if not s then return end
   if s.cap then held = seen[s.cap] and n - seen[s.cap] or 0
@@ -147,5 +181,5 @@ L.on_frame(function(n)
   if steps[i] then return end
   L.log("WARP " .. SCENE .. " frame " .. n)
   if SCENE_FLAG then L.log((peek(SCENE_FLAG & 0x1FFFF) == SCENE_VAL and "SCENE_OK " or "SCENE_FAIL ") .. SCENE .. " frame " .. n) end
-  if not STAY then L.stop() end
+  if TAKE then arrived = n + 1 elseif not STAY then L.stop() end
 end)

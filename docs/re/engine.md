@@ -20,7 +20,8 @@
 - To reach any of them use `tools/debug/warp.lua` (scenes in `tools/debug/scenes.tsv`); `modes.lua` logs the bytes of a
   run or pokes them once (`FORCE`). Rules the warps follow, all **verified** on screen:
   - Cutscenes and the ending don't reset the colour math: forced straight from the title they come out tinted. Enter
-    them from scenario step 2 (step 0 has reset the PPU): cutscene = step 16 with `$0728`, ending = step 15.
+    the ending from scenario step 2 (step 0 has reset the PPU): step 15. Enter a cutscene (step 16) from its boss (step
+    9): from step 2, stale tiles drew a light line every 8 pixels over the scroll scene of stage 8, on the original too.
   - A boss (step 7, played in step 9) reuses the tiles of the stage before it: load that stage, then run stage clear
     (step 6). Boss 17 follows cutscene 16 directly.
   - Forcing mode 7 at inner steps 3-5 shows garbage: they expect step 0 first.
@@ -39,7 +40,7 @@
 | `$074C+p` | dying: VS counts up by 4 to FC, scenario down to 0 (`$074C+2p`); at 0 with lives left the player respawns |
 | `$0CF0` | scenario: lives left; VS: players left |
 | `$13D7` | scenario: step timer (stage clear ends at F8) |
-| `$0723-$0726` | the clock |
+| `$0723-$0726` | the clock: `$0724` minutes, `$0725` seconds, `$0726` frames (**verified**: 0 and 3 poked give TIME UP, already English) |
 | `$0686-$068B` | password entry, six digits 0-3, left to right (stage bits, players, parity: `$83:BA69`); `$1252-$1257` hold the drawn faces |
 
 ## Sprites (verified: `tools/debug/sprites.lua` logs the lists on each screen)

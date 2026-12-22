@@ -1,0 +1,14 @@
+# scene of warp.lua, shots, frames between them, press A every n frames (- = never): played on past the warp by
+# tools/tour.py for the screens between scenes
+flow_intro	40	75	-
+flow_cut4	16	60	-
+flow_cut8	24	60	-
+flow_cut12	24	60	-
+flow_cut16	20	60	-
+flow_ending	78	90	-
+flow_match	30	60	800
+flow_round	24	60	800
+flow_time_vs	24	60	-
+flow_time	15	60	-
+flow_clear	12	60	-
+flow_game_over	12	60	250

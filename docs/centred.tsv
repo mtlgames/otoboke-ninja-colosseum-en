@@ -1,0 +1,39 @@
+# text that must sit in the middle: tour scene, rect around it (x,y,w,h on the 256x239 frame), inkbox.py options, note
+# HOW MANY WINS? and the match card are left out: the original has them off-centre too (the digit is a sprite with a fixed place)
+vs_chars	96,38,64,32	--bg 156,99,255 --diff 60 --vert	OK on its button
+vs_stage	96,38,64,32	--bg 156,99,255 --diff 60 --vert	OK on its button
+vs_players	0,20,256,36	--diff 60	HOW MANY PLAYERS?
+vs_winner_0	0,186,256,45	--bg 0,0,0	NINJA MASTER
+vs_winner_1	0,186,256,45	--bg 0,0,0	NINJA MASTER
+vs_winner_2	0,186,256,45	--bg 0,0,0	NINJA MASTER
+vs_winner_3	0,186,256,45	--bg 0,0,0	NINJA MASTER
+password	0,30,256,36	--diff 60	PASSWORD
+password_wrong	0,140,256,60	--diff 60 --tol 4	WRONG PASSWORD: two pictures, and PASSWORD is shared with the game over menu
+cap98_01	0,160,256,40	--bg 0,0,0	caption
+cap98_02	0,160,256,40	--bg 0,0,0	caption
+cap98_03	0,160,256,40	--bg 0,0,0	caption
+cap98_04	0,160,256,40	--bg 0,0,0	caption
+cap98_05	0,160,256,40	--bg 0,0,0	caption
+cap98_06	0,160,256,40	--bg 0,0,0	caption
+cap98_08	0,160,256,40	--bg 0,0,0	caption
+cap98_09	0,160,256,40	--bg 0,0,0	caption
+cap98_10	0,160,256,40	--bg 0,0,0	caption
+cap98_11	0,160,256,40	--bg 0,0,0	caption
+cap98_12	0,160,256,40	--bg 0,0,0	caption
+cap98_13	0,160,256,40	--bg 0,0,0	caption
+cap98_14	0,160,256,40	--bg 0,0,0	caption
+cap98_15	0,160,256,40	--bg 0,0,0	caption
+cap81_00	0,160,256,40	--bg 0,0,0	caption
+cap81_01	0,160,256,40	--bg 0,0,0	caption
+cap81_02	0,160,256,40	--bg 0,0,0	caption
+cap81_03	0,160,256,40	--bg 0,0,0	caption
+cap81_04	0,160,256,40	--bg 0,0,0	caption
+cap81_05	0,160,256,40	--bg 0,0,0	caption
+cap81_06	0,160,256,40	--bg 0,0,0	caption
+cap81_07	0,160,256,40	--bg 0,0,0	caption
+cap81_08	0,160,256,40	--bg 0,0,0	caption
+cap81_09	0,160,256,40	--bg 0,0,0	caption
+cap81_10	0,160,256,40	--bg 0,0,0	caption
+cap81_11	0,160,256,40	--bg 0,0,0	caption
+cap81_12	0,160,256,40	--bg 0,0,0	caption
+cap81_13	0,160,256,40	--bg 0,0,0	caption

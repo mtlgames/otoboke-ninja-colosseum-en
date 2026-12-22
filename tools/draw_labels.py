@@ -28,7 +28,7 @@ TINY = {"P": "##. #.# ##. #.. #..", "F": "### #.. ##. #.. #..", "T": "### .#. .#
         "O": "### #.# #.# #.# ###", "E": "### #.. ##. #.. ###", "V": "#...# #...# .#.#. .#.#. ..#..", "I": "# # # # #",
         "L": "#.. #.. #.. #.. ###"}
 # WIN and WINS have 32 pixels, the last 6 under the cursor star, too few for a font: rows of 22, "8*##" = eight times
-NARROW = {"W": "17*##.#.## 3*####### 2*.##.##.", "I": "22*##",
+NARROW = {"W": "10*##...## 7*##.#.## 3*####### 2*.##.##.", "I": "22*##",  # a full-height middle stroke read as U
           "N": "4*##..## 5*###.## 4*###### 5*##.### 4*##..##",
           "S": "1*.###. 2*##### 5*##.## 1*###.. 2*.###. 1*..### 7*##.## 2*##### 1*.###.",
           # 1P and 2P on the title menu have 16 pixels each: rows of 11
@@ -237,7 +237,7 @@ def small_kana(im, jp):
 
 
 def winner_yusho(im, jp):
-    ink = shift(centred(word(LILITA, "WINNER", 108, 38, gap=3), (0, 0, 112, 48)), 1, 0)
+    ink = centred(word(LILITA, "WINNER", 92, 38, gap=3), (0, 0, 128, 48))  # centred, yet clear of the cell cut out at x 112
     paint(im, ink, bands(tuple(range(2, 10)), 4, 40), 1)
 
 
