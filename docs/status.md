@@ -2,7 +2,8 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 9. Release, passed on 2026-12-23: v1.0 built and verified (patched ROM SHA-1 22c126d9), not published.
+- **Phase:** 9. Release, passed on 2026-12-23: v1.0 built and verified (patched ROM SHA-1 22c126d9). Published on
+  2026-12-24 (D14): https://github.com/mtlgames/otoboke-ninja-colosseum-en/releases/tag/v1.0
 - **Done:**
   - Phase 0 (setup): `rom.sha1`, pre-commit hook, build/check/smoke, MesenCE qa-3, asar 1.91, flips 198. Original dump
     passes `--selfcheck`; the in-session guard canary was blocked; Enter in the Mesen window acts as Start. A fresh
@@ -55,12 +56,13 @@ Updated at the end of every session. Keep it to what the next session needs; his
   - Phase 9 (release): `tools/release.py --version 1.0` passes and writes `release/Otoboke_Ninja_Colosseum_EN_v1.0.zip` (patch and
     `docs/release-readme.txt`). Three agent playtesters played the scenario to the credits, two-player mode, game over with
     passwords, and VS (`docs/bugs.md`: one small overlap, fixed). `tools/debug/cheat.lua` lets a tester win with Select.
-- **Next:** nothing left to build. Publishing v1.0 is the owner's call (D9). Any later change of graphics or code makes every
-  sheet stale: run the tour again (10 to 25 minutes), then `review_tour.py` with a new name (sheets with the same pixels keep
+  - Human QA: the owner played the release build on 2026-12-24 and filed no reports ("all good").
+- **Next:** only player bug reports (GitHub issues). `tools/clean.py` ran after publishing: fetch the emulator, asar and flips
+  again (`fetch_emu.py`), copy `tools/emu-config/mesen-settings.json` to `tools/mesen/settings.json`, and rebuild; `textcover.py`
+  needs a new tour. Any later change of graphics or code makes every sheet stale: run the tour again (10 to 25 minutes), then `review_tour.py` with a new name (sheets with the same pixels keep
   their verdict), then the release with `--force` or a new version.
 - `gfx/en/` keeps pieces of the original art where a label sits in a picture (faces, helmet, scroll, blast, question mark).
 - **Speakers** in `text.tsv` are read off the pictures, not proven: which of the two girls talks is left open (`kunoichi`).
 - **Open bugs:** none.
-- **Waiting on the user:** the title logo and its wallpaper copy stay Japanese, as D5 says for a game without an official English
-  logo (D10). Say so if you want an English logo drawn instead; work goes on without an answer. Same for the brush mark 吽 on the
-  floor of the last arena (D12).
+- **Waiting on the user:** nothing. The owner was told that the title logo (D10), the brush mark 吽 (D12) and the tiny helmet
+  marks (D13) stay Japanese, and had v1.0 published that way.
