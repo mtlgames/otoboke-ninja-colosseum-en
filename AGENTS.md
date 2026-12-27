@@ -13,7 +13,7 @@ Skill: translate-retro-game (Claude Code: plugin, enabled in .claude/settings.js
 - Marker:   `python -X utf8 build.py --marker` -> build/otoboke_marker.sfc (every text shows its id); `python -X utf8 tools/box_gate.py` checks boxes and caption widths; `python -X utf8 tools/captions.py` lists caption widths
 - Release:  `python -X utf8 tools/release.py --version X.Y` (all gates, patch, re-apply, zip in `release/`; `--force` overwrites; never publish without the user)
 - Playtest: `python -X utf8 tools/skill.py play.py SESSION --rom ROM --script tools/debug/cheat.lua --wait 900` (Select wins the stage, boss or match); brief `docs/playtester-brief.md`, reports in `docs/bugs.md`
-- Clean:    `python -X utf8 tools/clean.py` (published projects: lists rebuildable/downloadable files; `--yes` deletes)
+- Clean:    `python -X utf8 "$(python tools/skill.py)/scripts/clean.py"` (published projects: lists rebuildable/downloadable files; `--yes` deletes)
 
 ## Paths
 - Original ROM: `rom/Otoboke Ninja Colosseum (Japan).sfc` (1 MiB LoROM, no header, no SRAM; gitignored; SHA-1 in `rom.sha1`, checked by `tools/check_rom.py`). Savestates: `work/states/`. Proof shots: `work/qa/shots/`; `docs/screenshots/` holds only the 4 project-page images.
